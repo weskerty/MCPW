@@ -17,7 +17,7 @@ const MIDE=(d,c)=>[...c.map(e=>[e.clientWidth,e.clientHeight,Math.max(0,e.scroll
     for(const[k,t]of PASOS){
       if(t){const b=B(t);if(!b){u.push(k+': falta '+t);continue;}b.click();await E(t==='Practicar'?1500:350);}
       if(!k)continue;
-      const c=[...d.querySelectorAll('#P,#P *')].filter(e=>/auto|scroll/.test(W.getComputedStyle(e).overflow)),a=MIDE(d,c),l=c.filter(e=>e.scrollWidth>e.clientWidth&&W.getComputedStyle(e).overflowX!=='hidden');if(l.length)u.push(k+': barra de costado en '+(l[0].className||l[0].id));
+      const c=[...d.querySelectorAll('#P,#P *')].filter(e=>/auto|scroll/.test(W.getComputedStyle(e).overflow)),a=MIDE(d,c),l=c.filter(e=>e.scrollWidth>e.clientWidth);if(l.length)u.push(k+': barra de costado en '+(l[0].className||l[0].id));
       let z=[];for(const b of d.querySelectorAll('#P button:not(:disabled)')){n++;pa++;const g=b.getBoundingClientRect();b.classList.add('act');const m=MIDE(d,c),i=b.getBoundingClientRect();b.classList.remove('act');if(m!==a||i.width>g.width+.1||i.height>g.height+.1)z.push(b.textContent||b.title);}
       if(z.length)u.push(k+': '+z.length+' botones mueven el panel ('+z.slice(0,3)+')');
     }
