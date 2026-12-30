@@ -131,6 +131,7 @@ export const MP_AZAR=(RE,s,z)=>{
 };
 export const MP_NOM=(z,s=Math.random()*4294967295)=>'azar-'+(s>>>0).toString(36)+'-'+z;
 export const MP_LISTA=RE=>[...Object.keys(RE.m).map(k=>[k,RE.m[k].w,0]),...Object.keys(RE.d).map(k=>[k,RE.d[k].w,1])];
+export const MP_PU=(RE,m)=>typeof m==='string'&&(Object.hasOwn(RE.d,m)||/^azar-[0-9a-z]{1,7}-[123]$/.test(m));
 const MD=new Map(),NU=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,TI=Object.hasOwn;
 export const MP_VALE=(RE,d)=>{
   const T=d&&typeof d.t==='string'&&TI(RE.t,d.t)&&RE.t[d.t];if(!T?.x||typeof d.n!=='string'||!/^[ -;=?-~]{1,24}$/.test(d.n))return null;

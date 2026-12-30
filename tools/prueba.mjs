@@ -2,7 +2,7 @@ import{RE}from'./recursos.mjs';import{execFileSync}from'node:child_process';
 for(const f of['Bot','Mando','Mundo','Partida','Sonido','Vista'])for(const c of fs.readFileSync(new URL(`../src/${f}.js`,import.meta.url),'utf8').split(/^export class /m).slice(1)){const v=new Set();for(const m of c.split(/^}/m)[0].matchAll(/^  (?:async |static )?((?:get |set )?[A-Za-z_]\w*)\s*\(/gm)){if(v.has(m[1]))throw new Error('Error Metodo repetido '+f+' '+m[1]);v.add(m[1]);}}
 for(const f of fs.readdirSync(new URL('../src/',import.meta.url)).filter(f=>f.endsWith('.js')))execFileSync(process.execPath,['--input-type=module','--check'],{input:fs.readFileSync(new URL('../src/'+f,import.meta.url))});
 for(const f of fs.readdirSync(new URL('../src/',import.meta.url)).filter(f=>f.endsWith('.js'))){const s=fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8'),m=new Set([...s.matchAll(/^  (?:async |\*)?([a-zA-Z]\w*)\(/gm)].map(a=>a[1])),a=[...s.matchAll(/\bthis\.(\w+)=[^=]/g)].map(a=>a[1]).filter(k=>m.has(k)&&!s.includes(`this.${k}=this.${k}.bind`));if(a.length)throw new Error('Metodo pisado '+f+' '+a);}
-if(!process.argv[4]&&process.argv[3]!=='0')for(const q of['sigue','mixta'])console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,q],{encoding:'utf8'}).trim());
+if(!process.argv[4]&&process.argv[3]!=='0')for(const q of['sigue','mixta','ruleta'])console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,q],{encoding:'utf8'}).trim());
 if(process.argv[2]==='sigue')process.exit();
 import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS,RG_UNA}from'../src/Reglas.js';import{MP_NOM}from'../src/Mapas.js';
 await MU_LISTO;

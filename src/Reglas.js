@@ -95,4 +95,6 @@ const GRUPO=[[1,['doom','mega','vaci','orbi','bomb','kami','napa','riel']],[1,['
 GRUPO[3][1]=RG_LISTA.filter(w=>!['nuke','puno'].includes(w)&&!GRUPO.some(([,l])=>l?.includes(w)));
 export const RG_MOCHILA=RN=>{const r=['nuke','puno'];for(const[n,l]of GRUPO){const q=l.slice();for(let i=0;i<n;i++)r.push(...q.splice(Math.floor(RN()*q.length),1));}return RG_LISTA.filter(w=>r.includes(w));};
 export const RG_UNA=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&!['tele','gtel','muro','hong','camb','burr'].includes(w)&&!RG_ARMAS[w].li);
+export const RG_MO=c=>[4,2,3,7,6].find(i=>c[i])||0,RG_PUB=c=>RG_CF(c)&&c.length===8&&!c[0]&&!c[1]&&!c[5]&&c.filter(x=>x).length<2;
+export const RG_SALE=(n,u)=>{const c=RG_C0.slice(),D=l=>l[Math.random()*l.length|0],i=Math.random()<.5?D([4,2,3,7,...(n>3&&n%2<1?[6]:[])].filter(i=>i!==u)):0;if(i)c[i]=i===3?RG_LISTA.indexOf(D(RG_UNA))+1:i===4?n>3?1:2:i===2?D([1,2]):1;return c;};
 export const RG_F={...Object.fromEntries(Object.entries({wood:[20,1,.2],ice:[15,.5,.1],stone:[55,1,.1],metal:[95,.9,.2]}).map(([m,d])=>[m,Object.fromEntries(Object.entries(FO).map(([k,f])=>[k,{d,...f}]))])),raro:RG_FORMAS};

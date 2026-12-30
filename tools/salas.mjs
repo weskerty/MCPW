@@ -1,4 +1,4 @@
-import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{MP_DE}from'../src/Mapas.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
+import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS,RG_SALE,RG_PUB,RG_MO}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{MP_DE}from'../src/Mapas.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
 const CON=Object.keys(RE.m).length?RE:{...RE,m:{vieja_a:MP_DE(RE,'plaza'),vieja_b:MP_DE(RE,'oasis')}},SIN={m:{},t:Object.fromEntries(Object.entries(RE.t).filter(([,t])=>t.x)),d:RE.d};
 let T=0,id=0;const CO=[],real=setTimeout.bind(globalThis);
 globalThis.performance={now:()=>T};Date.now=()=>1e12+T;
@@ -10,7 +10,7 @@ const CH=new Map();
 globalThis.BroadcastChannel=class{constructor(n){this.n=n;(CH.get(n)||CH.set(n,new Set()).get(n)).add(this);}postMessage(m){const s=JSON.stringify(m);for(const c of CH.get(this.n))if(c!==this)setTimeout(()=>c.onmessage?.({data:JSON.parse(s)}),5+Math.random()*40);}close(){CH.get(this.n).delete(this);}};
 const L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
 const q=process.argv[2];let PUB=q==='busca';const NU=(n,modo)=>{
-  const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},halla(n){if(n&&!P.ha)av.push('hallada '+n);P.ha=n;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},ausente(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
+  const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},halla(n){if(n&&!P.ha)av.push('hallada '+n);P.ha=n;},gente(){},voz(){},sala(){},ruleta(s,q){P.ru=s;P.rq=q;},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},ausente(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
   const P=new Partida({V,UI,so:{},mapas:()=>n[0]==='S'?SIN:n[0]==='X'?CON:RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],jugada:r=>P.ul=r,local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
 };
 const JUEGA=P=>{if(!P.miTurno&&!P.libre)return;const S=P.M.S;P.man.m=Math.random()<.02?Math.random()*8|0:P.man.m;if(P.apto&&Math.random()<.02){const l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&S.j[P.mi].am[w]>0);Object.assign(P.man,{w:l[Math.random()*l.length|0],a:-(Math.random()*18000|0),p:40+Math.random()*60|0,x:Math.random()*P.M.M.w|0,y:200});P.dispara();}};
@@ -40,6 +40,19 @@ if(q==='mixta'){
   PUB=false;const A=NU('X1');NU('X2');await CORRE(3000);const J=L.find(P=>P.jefe()===P.id);J.pone(5,2);J.pone(1,1);await CORRE(1500);J.empieza();await CORRE(4000);if(!IG(L)||!A.raro)FALLA('las dos con originales no los usan');
   const S=NU('S1');await CORRE(15000);if(S.M||!/solo tiene la otra web/.test(S.es))FALLA('no explica el mapa ajeno: '+S.es);for(let v=0;v<120&&!S.M;v++)await CORRE(4000);if(!S.M||A.raro||S.M.S.m!==A.M.S.m)FALLA('no entra en la proxima');await CORRE(9000);if(!IG(L))FALLA('quedan separados');
   if(ERR.length)FALLA('');console.log('mixta bien',(T/1000|0)+'s',[...vi].join(' > '));process.exit();
+}
+if(q==='ruleta'){
+  const FALLA=t=>{console.log('ruleta MAL',t,ERR[0]||'');process.exit(1);},Z=P=>JSON.stringify(P.ru||0),U=()=>new Set(L.filter(P=>P.viva&&P.ru).map(Z)),MO=(P,s)=>P.M&&P.M.S.m===s[0]&&''+P.M.S.cf===''+s[1],X=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(let v=0;v<+(process.argv[3]||7);v++){
+    PUB=true;L.length=0;const n=v%7===5?4:+process.argv[4]||2+v%5;for(let i=0;i<n;i++)NU((i%2?'S':'X')+i);let s=null,cu=0,p=0;const w=new Set();
+    await CORRE(30000,()=>{if(v%7===3&&!p&&L[0].cu&&L[0].cu-T<4000){p=1;NU('X9');}if(v%7===5&&!p&&L[0].cu&&L[0].cu-T<4000){p=1;const J=L.find(P=>P.jefe()===P.id);J.viva=0;J.red.fin();}for(const P of L)if(P.viva&&!P.g&&P.ru){s=P.ru;w.add(Z(P));cu=Math.max(cu,P.rq);}});
+    const V=L.filter(P=>P.viva);if(!s||cu<8000)FALLA('no hubo ruleta '+cu);if(w.size>1&&!JSON.parse([...w][0])[1][6])FALLA('cambio sola '+[...w]);if(V.some(P=>!P.M))FALLA('no arranca '+v);if(new Set(V.map(P=>P.M.S.m+P.M.S.cf)).size>1)FALLA('distintas');if(!MO(V[0],s))FALLA('jugo otra cosa '+JSON.stringify(s)+' '+V[0].M.S.m+' '+V[0].M.S.cf);if(!RG_PUB(V[0].M.S.cf)||V[0].M.S.cf[6]&&V.length%2)FALLA('modo '+V[0].M.S.cf);
+    console.log('ruleta',V.length,'jugadores',p?v%7===3?'entro uno':'se fue el jefe':'',s[0],V[0].M.S.cf.join(''));
+    if(v%5===0){const m=V[0].M,k=V.map(P=>P.um);let f=null;for(let i=0;i<300&&V[0].M===m;i++)await CORRE(1500,()=>{for(const P of V)if(P.M===m||P.M?.S.tu.f==='final')if(P.ru&&P.M.S.tu.f==='final'&&P.M.S.tu.q)f=P.ru;});await CORRE(3000);if(!f||!V.every(P=>MO(P,f)))FALLA('la siguiente no coincide '+JSON.stringify(f)+V.map(P=>P.M?.S.m+P.M?.S.cf));const a=RG_MO(f[1]);if(a&&a===k[0])FALLA('repite modo');console.log('   siguiente',f[0],f[1].join(''));}
+    if(V.some(P=>P.av.some(a=>/alterada|Error|no coinciden/.test(a))))FALLA(V.map(P=>P.av.join()).join('/'));for(const P of L){P.viva=0;P.sal_();}await CORRE(6000);
+  }
+  {const c={0:0};let r=0;for(let i=0;i<4e4;i++){const n=2+i%7,x=RG_SALE(n,4),k=RG_MO(x);if(!RG_PUB(x)||k===4||k===6&&(n<4||n%2))r++;c[k]=(c[k]||0)+1;}if(r||Math.abs(c[0]/4e4-.5)>.02)FALLA('reparto '+r+JSON.stringify(c));for(const x of[[0,0,1,0,1,0,0,0],[10,0,0,0,0,0,0,0],[0,0,0,0,0,2,0,0],[0,0,0,0,0,0,0],0])if(RG_PUB(x))FALLA('acepta '+x);console.log('reparto',JSON.stringify(c));}
+  if(ERR.length)FALLA('');console.log('ruleta bien',(T/1000|0)+'s');process.exit();
 }
 if(q==='libre'){
   const N=+process.argv[3]||8;while(L.length<N)NU('ABCDEFGH'[L.length]);await CORRE(6000);const J=L.find(P=>P.jefe()===P.id);J.pone(7,1);J.pone(1,3);J.pone(6,+process.argv[4]||0);await CORRE(1500);J.empieza();await CORRE(5000);let mal='',re=[],es=new Map(),mm=new Map(),fi={},S0=()=>L.filter(P=>P.viva&&P.M);

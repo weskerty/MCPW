@@ -10,7 +10,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 
 - Todo gratis: sin niveles, monedas, compras ni publicidad.
 - Sin servidor propio y sin paso de compilacion. Nada de `npm install` para jugar.
-- La busqueda publica no lleva bots ni modificadores. Los modificadores son solo de salas privadas y los pone quien crea la sala.
+- La busqueda publica no lleva bots. El mapa y el modo salen al azar en una ruleta, sin votacion: la mitad de las veces normal y la otra mitad un solo modificador. En las salas privadas los elige quien crea la sala.
 - El turno dura 20 segundos siempre (`RG_TURNO`), salvo que el creador de una sala privada elija otro.
 - Codigo sin comentarios, con nombres cortos y prefijo por archivo (`RG_` reglas, `MU_` mundo, `MP_` mapas, `VS_` vista, `FN_` fondo, `PA_` partida). Textos del juego sin acentos.
 - Cambios chicos: editar lo necesario, no reescribir archivos.
@@ -38,6 +38,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
 | `src/Agua.js` | Agua, lava y brea con WebGL |
 | `src/Guarda.js` | Recarga si el navegador mezclo archivos de dos versiones |
+| `src/Ruleta.js` | La animacion que muestra el mapa y el modo sorteados |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
 | `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
@@ -94,6 +95,7 @@ node tools/prueba.mjs sigue     juega 4 partidas seguidas en practica, sala publ
 node tools/prueba.mjs 8 2600    juega con 8 en cada mapa, tres copias a la vez, y avisa si alguna da distinto
 node tools/salas.mjs entra      entra gente a mitad de partida; tambien: final, trampa, cae, version, tiempos
 node tools/salas.mjs mixta      jugadores de las dos webs en la misma sala
+node tools/salas.mjs ruleta 14  sortea en 14 salas publicas y revisa que todos jueguen lo que mostro la ruleta
 node tools/motor.mjs ../otro    compara el motor con el del otro juego
 node tools/dentro.mjs 5000 1    busca pinguinos que queden dentro del terreno
 node tools/nacer.mjs            reaparicion en mapas muy rotos
@@ -115,7 +117,7 @@ Si ya lo habias abierto, el juego guarda la version anterior: toca "Version nuev
 
 ## Publicar
 
-Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre las pruebas `sigue`, `mixta` y `malos`, compara el motor con el del otro juego, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
+Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre las pruebas `sigue`, `mixta`, `ruleta` y `malos`, compara el motor con el del otro juego, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
 
 La version de reglas sale de un hash de los archivos que lista `tools/lista.mjs`. Dos versiones distintas no se mezclan en la busqueda publica. Si agregas un archivo que afecta la simulacion, sumalo a esa lista. Un cambio de dibujo no separa salas.
 
@@ -272,7 +274,15 @@ Cada partida normal usa solo 14 armas, en `S.k`: las sortea `RG_MOCHILA` con la 
 
 ## Opciones de sala
 
-`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas, equipos y modo. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal y lo unico que acepta la busqueda publica. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas, equipos y modo. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal. La busqueda publica acepta solo lo que pasa `RG_PUB`: normal o un modificador. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+
+## Ruleta de la busqueda publica
+
+- Sortea quien manda: el jefe de la sala en la cuenta (`jefe`) y quien simula en el final (`quien`), porque la proxima partida tambien pasa por la ruleta. `Partida.sortea` guarda `so`, que es `[mapa, cf]`, y viaja en el campo `z` del saludo. Si el que manda se va, el siguiente usa el mismo `so`.
+- `RG_SALE(jugadores, ultimo)` elige el modo: mitad normal y mitad un modificador distinto del ultimo. Equipos sale solo con 4, 6 u 8. Si despues queda un numero impar, se vuelve a sortear solo el modo y la cuenta espera un poco.
+- Los demas descartan un `z` o una partida publica que no pase `RG_PUB` y `MP_PU` (mapas que tienen las dos webs).
+- La animacion entra en los 10 segundos de la cuenta: el mapa frena cuando faltan 5 y el modo cuando faltan 2,2. En el final usa los ultimos 5,5 segundos. Con `prefers-reduced-motion` no gira.
+- Para sumar un modo: agregarlo en `RG_MO` y `RG_SALE`, y su texto en `QUE` de `src/Entra.js`.
 
 ## Modo todos a la vez
 
