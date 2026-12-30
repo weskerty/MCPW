@@ -1,9 +1,9 @@
 import{Texture as TE,ImageSource,Rectangle as RC}from'../lib/pixi.mjs';
 const{min,max}=Math;
-export const IM=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error('Error Recurso '+u));i.src='recursos/'+u;});
+export const VS_IM=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error('Error Recurso '+u));i.src='recursos/'+u;});
 export const VS_JS=u=>fetch('recursos/'+u).then(r=>{if(!r.ok)throw new Error('Error Recurso '+u);return r.json();});
 export class Lamina{
-  async carga(n,av){const d=await VS_JS(`laminas/${n}.json`);this.f=d.f;this.s=d.s;this.im=await Promise.all(Array.from({length:d.n},(_,i)=>IM(`laminas/${n}-${i}.webp`).then(x=>{av?.();return x;})));this.t=[];return this;}
+  async carga(n,av){const d=await VS_JS(`laminas/${n}.json`);this.f=d.f;this.s=d.s;this.im=await Promise.all(Array.from({length:d.n},(_,i)=>VS_IM(`laminas/${n}-${i}.webp`).then(x=>{av?.();return x;})));this.t=[];return this;}
   tex(i){if(!this.t[i]){this.so??=this.im.map(r=>new ImageSource({resource:r}));const f=this.f[i];this.t[i]=new TE({source:this.so[f[0]],frame:new RC(f[1],f[2],f[3],f[4])});}return this.t[i];}
   n(k){return this.s[k]?.q.length||0;}
   pon(sp,k,c){const s=this.s[k];if(!s)return sp.visible=false;const i=s.q[min(s.q.length-1,max(0,c|0))];if(i<0)return sp.visible=false;sp.visible=true;if(sp.kf===i&&sp.kl===this)return true;sp.kf=i;sp.kl=this;const f=this.f[i];sp.texture=this.tex(i);sp.anchor.set(f[5]/f[3],f[6]/f[4]);sp.scale.set(1/f[7]);return true;}
