@@ -96,7 +96,7 @@ export class Vista{
   }
   tt(k){return this.TT[k]??=TE.from(this.TI[k]);}
   async mundo(M){
-    this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.al=68;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
+    this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.crh=68;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,T=VS_R.temas[m.t],tm=T.su||m.t;this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
     if(T.x&&!this.TI[tm+'cielo']){this.TI[tm+'cielo']=FN.FN_CIELO(T);for(let i=1;i<6;i++)this.TI[tm+'trozo_'+i]=FN.FN_CHISPA(T.part[i%T.part.length],i);}
@@ -253,7 +253,7 @@ export class Vista{
   }
   corona(dt,k){
     const S=this.M.S,l=S.j.map((j,i)=>[j,i]).filter(([j])=>!j.out&&j.pu>0).sort((a,b)=>RG_ORD(a[0],b[0])||a[1]-b[1])[0],c=this.cr,t=this.t;if(c.parent!==this.mar)this.mar.addChild(c);
-    if(!l){this.rey=-1;c.visible=false;return;}const[j,i]=l,q=j.b!=null?this.en(j,k):[j.x,j.y],X=q[0],Y=q[1]-(this.al+=((this.pg.get(i)?.tope(j.b!=null)??68)-this.al)*(1-1e-5**dt)),f=this.rey===i&&!this.rv?1:1-.004**dt;
+    if(!l){this.rey=-1;c.visible=false;return;}const[j,i]=l,q=j.b!=null?this.en(j,k):[j.x,j.y],X=q[0],Y=q[1]-(this.crh+=((this.pg.get(i)?.tope(j.b!=null)??68)-this.crh)*(1-1e-5**dt)),f=this.rey===i&&!this.rv?1:1-.004**dt;
     if(!c.visible){c.qx=X;c.qy=Y;this.rv=0;}else if(this.rey!==i)this.rv=1;this.rey=i;c.visible=true;c.qx+=(X-c.qx)*f;c.qy+=(Y-c.qy)*f;if(this.rv&&hypot(X-c.qx,Y-c.qy)<14)this.rv=0;
     c.position.set(c.qx,c.qy-abs(sin(t*3))*4);c.rotation=this.rv?t*9:sin(t*3)*.12;c.scale.set(this.rv?1.3:1);if(Math.random()<dt*(this.rv?24:2.2))this.P(LA.fx,'estrella_'+(1+(Math.random()*2|0)),c.x+RN(-16,16),c.y-RN(0,20),0,-16,{v:.5,z:.55,tint:0xfff3a8});
   }
