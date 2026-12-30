@@ -136,3 +136,4 @@ label{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:600}l
 }
 @media(max-height:520px){.bu .ti,.bu .ge{margin:4px 0}.ru{padding:4px 0;margin-top:4px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.ru canvas{height:62px!important}.ru:before{left:25%;top:-1px;width:124px;height:72px}.ru span{margin:0}.ge{grid-template-columns:repeat(8,1fr)}.ge>*{min-height:68px}.ge canvas{width:48px;height:46px}#MM h1{font-size:min(7.6vw,52px)}#MM canvas{width:170px;height:170px;transform:none}#MM .bt{min-height:38px;margin-top:7px;font-size:13px}#MM .ju{min-height:50px;font-size:25px}#MM>div{border-width:16px}#MM small{margin-top:4px}#C img{display:none}}
 @media(max-height:700px){.bu:has(.ru)>p:last-of-type{display:none}}
+@media(max-height:520px){.bu:has(.ru)>h2,.bu:has(.ru)>.nv{display:none}}

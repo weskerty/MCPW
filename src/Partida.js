@@ -165,7 +165,7 @@ export class Partida{
       if(L.length){
         const b=this.jefe(),n=L.length,cu=this.cu;
         if(!R.publica)this.cu=0;
-        else if(b!==this.id){const s=this.ps.get(b);this.cu=s.s?s.t+s.s:0;this.so=s.z||this.so;}
+        else if(b!==this.id){const s=this.ps.get(b);this.cu=s.s?s.t+s.s:0;this.cn=n;this.so=s.z||this.so;}
         else{const so=this.so,e=cu||max(0,...L.map(([,s])=>s.s&&s.t+s.s));this.cu=e<=t&&!cu?t+10000:n>this.cn?max(e,t+5000):e;if(n+1>=RG_MAX)this.cu=min(this.cu,t+1000);this.cn=n;this.sortea(n+1,L);if(so&&so!==this.so)this.cu=max(this.cu,t+4500);if(this.cu!==cu||so!==this.so)R.todos(this.soyyo());if(t>this.cu)this.empieza();}
         if(R.publica){this.UI.halla(this.cu?n+1:0);this.UI.ruleta(this.cu?this.so:null,this.cu-t,5000,2200);}this.UI.espera(this.cu?'Empieza en '+max(0,Math.ceil((this.cu-t)/1000)):R.publica?'Preparando la partida':b===this.id?'Toca Empezar cuando esten todos':'Espera a que '+this.nom(b)+' empiece');
       }else{this.cu=this.cn=0;this.so=null;this.UI.ruleta();this.UI.halla(0);this.UI.espera(R.publica?'Buscando jugadores':this.ot.size?'Hay otra version del juego en la sala':'Esperando amigos');}
