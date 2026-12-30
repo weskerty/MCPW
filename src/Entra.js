@@ -14,7 +14,7 @@ const NM={head:'Cabeza',chest:'Cuerpo',feet:'Pies',cara:'Cara'};
 Object.assign(VS_OP,{real:L.fo!=='d',baja:L.q==='b'});
 const BAJO=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=2;
 if(!L.q)VS_OP.baja=BAJO;const so=new Sonido(),V=new Vista(),UR=new URLSearchParams(location.search),TO=matchMedia('(pointer:coarse)').matches||UR.has('tactil');
-let RP_=[-1,-1,-1,-1];try{RP_=RP_.map((x,i)=>(JSON.parse(L.r)||[])[i]??x);}catch(e){}
+let RP_=PIEL.ro||[-1,-1,-1,-1];try{RP_=RP_.map((x,i)=>(JSON.parse(L.r)||[])[i]??x);}catch(e){}
 if(!L.n)L.n='Pico'+(100+Math.random()*900|0);
 const nombre=()=>UR.get('nombre')?.replace(/[<>]/g,'').slice(0,14)||L.n.slice(0,14),ropa=()=>RP_,azar=()=>VS_RK.map((k,i)=>Math.random()<(i===3?.6:.25)?-1:Math.random()*VS_R.ropa[k].length|0);
 const GV=['Normal','Baja','Muy baja'],BR={},PG={ab:'',cod:'',pub:false,chat:[],tec:new Set(),mo:null,arr:null,z:new Map()};
@@ -74,7 +74,7 @@ const UI={
 };
 const PA=new Partida({V,UI,so,mp:UR.get('mapa'),local:UR.has('local'),mapas:()=>VS_R.mapas,mios:()=>MIOS().map(x=>MP_MIO(x[1])),nombre,ropa,azar,jugada:JGUARDA});
 const VERCHAT=()=>{for(const p of Q('#CH').children)p.hidden=!!p.vi&&!Q('#CH').classList.contains('ab');};
-const CR=new Map(),CARA=j=>{const k=j.id+j.ro;let c=CR.get(k);if(!c){c=EL('canvas',{width:64,height:64});const g=c.getContext('2d');g.translate(30,60);g.scale(1.5,1.5);VS_PINTA(g,'quieto',0,j.ro);CR.set(k,c);}return c;};
+const CR=new Map(),CARA=j=>{const k=j.id+j.ro;let c=CR.get(k);if(!c){c=EL('canvas',{width:64,height:64});const g=c.getContext('2d');const[a,b,z]=PIEL.cara||[30,60,1.5];g.translate(a,b);g.scale(z,z);VS_PINTA(g,'quieto',0,j.ro);CR.set(k,c);}return c;};
 const LISTA=()=>{
   const M=PA.M;if(!M)return;const S=M.S,o=PA.orden(),k=o.map(i=>{const j=S.j[i];return i+j.n+j.wi+'.'+j.pu+'.'+j.v+(S.tu.i===i);}).join()+S.tu.f;if(k===PG.hj)return;PG.hj=k;
   GO(Q('#HJ')).append(...o.map(i=>{const j=S.j[i];return EL('li',{c:(S.tu.i===i&&S.tu.f!=='final'?'t ':'')+(i===PA.mi?'y ':'')+(j.b==null?'m ':'')+(i===o[0]&&j.pu>0?'rey':''),css:'--c:'+VS_CSS[V.col(i)]},CARA(j),EL('b',{textContent:(j.wi?'★'+j.wi+' ':'')+j.n+(i===PA.mi?' (vos)':'')}),...(S.tu.f==='final'?[EL('small',{textContent:j.mt+' elim.'})]:[]),EL('i',{textContent:j.pu}),EL('u',{css:`width:${min(100,j.v/RG_VIDA*100)}%`}));}));
