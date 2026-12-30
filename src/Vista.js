@@ -5,7 +5,7 @@ import*as FN from'./Fondo.js';
 import{Agua}from'./Agua.js';
 import{RG_ARMAS as AR,RG_R as PR,RG_VIDA,RG_ORD}from'./Reglas.js';
 import{PI as PI_}from'./Piel.js';
-import{VS_IM as IM,VS_JS,LA,VS_R}from'./Lamina.js';
+import{VS_IM as IM,VS_JS,LA,VS_R,VS_HS,VS_FO}from'./Lamina.js';
 import{PO_JS,PO_N,PO_HAY,PO_PIEZAS}from'./Pose.js';
 export*from'./Lamina.js';
 const{Container:CO,Sprite:SP,Graphics:GF,Text:TX,Texture:TE,TilingSprite:TS,Rectangle:RC,Matrix:MX}=PX,{min,max,abs,sin,cos,PI,hypot,floor,atan2}=Math,RN=(a,b)=>a+Math.random()*(b-a),K=8;
@@ -100,7 +100,7 @@ export class Vista{
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,T=VS_R.temas[m.t],tm=T.su||m.t;this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
     if(T.x&&!this.TI[tm+'cielo']){this.TI[tm+'cielo']=FN.FN_CIELO(T);for(let i=1;i<6;i++)this.TI[tm+'trozo_'+i]=FN.FN_CHISPA(T.part[i%T.part.length],i);}
-    this.hs=[...(m.n||M.S.m)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);this.vr=this.real||T.x?T.tx?.[this.hs%T.tx.length]:null;this.ci.visible=true;
+    this.hs=VS_HS(m,M.S.m);this.vr=this.real||T.x?T.tx?.[this.hs%T.tx.length]:null;this.ci.visible=true;
     this.ci.texture=this.tt(tm+'cielo');this.liq(m,T);this.paisaje(M,m,T);this.foto();this.foto();this.cam.x=m.w/2;this.cam.y=m.h/2;this.cam.z=this.z0();
     await Promise.all([...new Set(m.e.flatMap(e=>[this.X(e.x),this.Y(e.g)]))].filter(k=>k&&!this.TI[k+'base']).map(k=>IM(`texturas/${k}.webp`).then(i=>this.TI[k+'base']=i).catch(()=>this.TI[k+'base']=this.TI.hielobase)));if(this.M!==M)return;this.lis=M;
     for(const[i,p]of MU_FONDO(m)){const s=new SP(this.arte(m.e[i],{p,c:[0,0]}));s.position.set(s.texture.x0,s.texture.y0);s.tint=0x8a8a9c;this.tex.addChildAt(s,0);}
@@ -115,7 +115,7 @@ export class Vista{
     this.agu.addChild(this.wa,new GF().rect(-3000,m.a+164,m.w+6000,3000).fill(c));
   }
   async paisaje(M,m,T){
-    const f=this.real&&T.fo?.[(Math.imul(this.hs,395)>>>16)%T.fo.length];
+    const f=this.real&&VS_FO(T,this.hs);
     if(f){
       const k='foto',i=await IM(`fondos/${f}${this.baja?'_b':''}.webp`).catch(()=>null);if(this.M!==M)return;
       if(i){this.ft='';this.fo.removeChildren().forEach(c=>c.destroy({children:true}));if(this.TI[k])TE.from(this.TI[k]).destroy(true);this.TI[k]=i;if(T.estrellas)this.capas(m,{...T,fondo:T.fondo.slice(0,1)});else this.ci.visible=false;
