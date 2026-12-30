@@ -1,0 +1,20 @@
+{
+ "id": "/MCPW/",
+ "name": "Pinguinos Pandilleros",
+ "short_name": "Pandilleros",
+ "description": "Pinguinos de barrio a los cohetazos: partidas por turnos de 2 a 8 jugadores, 70 armas y suelo que se rompe. Gratis y con practica sin internet.",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": ["fullscreen", "standalone"],
+ "orientation": "any",
+ "background_color": "#16161a",
+ "theme_color": "#16161a",
+ "categories": ["games", "entertainment"],
+ "icons": [
+  {"src": "recursos/pwa/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "recursos/pwa/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "recursos/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

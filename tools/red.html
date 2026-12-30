@@ -1,0 +1,6 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de red</title><pre id="P"></pre>
+<script type="module">
+import{SL_PV}from'../lib/Salas.js';const P=document.querySelector('#P'),L=t=>P.append(t+'\n');
+for(const r of SL_PV){const t=performance.now(),w=new WebSocket('wss://'+r);w.onopen=()=>{L(r+' abre '+Math.round(performance.now()-t)+' ms');w.close();};w.onerror=()=>L(r+' falla');}
+try{const a=new RTCPeerConnection(),b=new RTCPeerConnection(),d=a.createDataChannel('x');a.onicecandidate=e=>b.addIceCandidate(e.candidate);b.onicecandidate=e=>a.addIceCandidate(e.candidate);d.onopen=()=>L('WebRTC abre');a.oniceconnectionstatechange=()=>L('ice '+a.iceConnectionState);await a.setLocalDescription();await b.setRemoteDescription(a.localDescription);await b.setLocalDescription();await a.setRemoteDescription(b.localDescription);}catch(e){L('WebRTC '+e.message);}
+</script></html>

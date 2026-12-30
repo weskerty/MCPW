@@ -1,0 +1,23 @@
+{"n": "Ajedrez", "t": "castillo", "w": 1590, "h": 1050, "a": 930,
+ "e": [
+  {"caja":[90,170,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[90,500,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[90,830,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[300,335,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[300,665,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[510,170,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[510,500,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[510,830,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[720,335,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[720,665,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[930,170,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[930,500,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[930,830,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[1140,335,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[1140,665,150,44],"x":"castillo","m":"stone","g":"pasto"},
+  {"caja":[1350,170,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[1350,500,150,44],"x":"tablas","m":"wood","g":0},
+  {"caja":[1350,830,150,44],"x":"tablas","m":"wood","g":0}
+ ],
+ "o": [["caja_m","stone",165,308], ["caja_m","wood",1425,144]]
+}

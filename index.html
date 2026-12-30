@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' data: https://cheagana.com/cdn-cgi/trace wss://relay.damus.io wss://nos.lol wss://relay.primal.net wss://offchain.pub wss://nostr.mom wss://no.str.cr wss://relay.ditto.pub; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Pinguinos Pandilleros</title>
+<meta name="description" content="Pinguinos de barrio a los cohetazos: partidas por turnos de 2 a 8 jugadores, gratis y en el navegador.">
+<meta name="theme-color" content="#16161a">
+<meta property="og:title" content="Pinguinos Pandilleros">
+<meta property="og:description" content="Partidas por turnos de 2 a 8 jugadores, gratis y en el navegador.">
+<meta property="og:image" content="https://weskerty.github.io/MCPW/recursos/pwa/maskable-512.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="recursos/pwa/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="recursos/pwa/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="app.json">
+<link rel="stylesheet" href="src/estilo.css">
+</head>
+<body>
+<div id="J" role="application" aria-label="Juego" tabindex="-1"></div>
+<div id="H" hidden>
+<div id="HT"><small id="HR"></small><b id="HS"></b><span id="HN"></span></div>
+<ol id="HJ"></ol>
+<div id="HB"><button id="BM" title="Menu (Esc)">☰</button><button id="BC" title="Chat (Enter)">💬</button><button id="BV" title="Voz (V)">🎙️</button></div>
+<div id="HE"><button id="BE" title="Emotes (E)">😎</button><button id="BP" title="Terminar turno">⏭</button></div>
+<div id="GR"></div><div id="FI" hidden></div>
+<div id="CH"></div><form id="CF" hidden><input id="CI" maxlength="160" placeholder="Deci algo" autocomplete="off"><button>➤</button></form>
+<div id="MA" hidden></div>
+<div id="TI"><button id="TA">◀</button><button id="TD">▶</button></div>
+<div id="TS"><button id="TJ">▲</button></div>
+<div id="BA"><button id="BW" title="Armas (Q)"><img id="WI" alt=""><b id="WM"></b><span id="WN"></span></button></div>
+</div>
+<div id="P" hidden></div>
+<div id="AV"></div>
+<div id="C"><img src="recursos/pwa/icono-512.png" alt=""><h1><span>Pinguinos</span> <span>Pandilleros</span></h1><div id="CB"><i></i></div><p id="CP">Cargando</p></div>
+<script src="src/Guarda.js"></script><script type="module" src="src/Entra.js"></script>
+</body>
+</html>

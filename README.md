@@ -1,1 +1,11 @@
-# MCPW
+# Pinguinos Pandilleros
+
+Pinguinos de barrio a los cohetazos: partidas por turnos de 2 a 8 jugadores en el navegador, gratis, sin servidor y sin cuentas.
+
+Se juega en https://weskerty.github.io/MCPW/
+
+- 70 armas y ayudas, 12 armas al azar por partida, iguales para todos.
+- Suelo que se rompe, agua que sube, editor de mapas y salas privadas con enlace.
+- Telefono, computadora y mando. Se instala y se practica sin internet.
+
+Todo el arte y los sonidos son propios o de licencia libre: la lista esta en [LICENCIAS.md](LICENCIAS.md). Para tocar el codigo, [AGENTS.md](AGENTS.md).

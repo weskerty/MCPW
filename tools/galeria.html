@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Galeria de mapas</title><base href="../">
+<style>body{margin:0;background:#1b2838;color:#fff;font:13px sans-serif}#J{position:fixed;left:-3000px;width:960px;height:560px}#G{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:6px;padding:6px}figure{margin:0}img{width:100%;display:block}</style>
+<div id="J"></div><div id="G"></div><p id="E">Cargando</p>
+<script type="module">
+import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{MP_NOM}from'./src/Mapas.js';
+const q=new URLSearchParams(location.search),E=document.querySelector('#E'),V=new Vista();V.real=!q.has('dib');V.baja=q.has('baja');
+try{
+  await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
+  const l=q.get('m')?.split(',')||(q.get('azar')?Array.from({length:+q.get('azar')},(_,i)=>MP_NOM(1+i%3,(+q.get('s')||0)*7919+i*104729+7)):Object.keys(q.has('todos')?{...VS_R.mapas.m,...VS_R.mapas.d}:VS_R.mapas.d)).slice(+q.get('de')||0,(+q.get('de')||0)+(+q.get('n')||99));
+  for(const n of l){
+    const M=new Mundo(VS_R.mapas,{m:n,r:7,j:Array.from({length:+q.get('j')||4},(_,i)=>({id:'p'+i,n:'P'+(i+1)}))});for(let i=0;i<70;i++)M.paso(0,[]);
+    if(q.has('roto'))for(let i=0;i<14;i++){const x=M.RN()*M.M.w,y=M.RN()*M.M.a;M.XP(x,y,{x:[1,150,100,60,90]},0);for(let k=0;k<12;k++)M.paso(0,[]);}
+    await V.mundo(M);V.foto();V.foto();const m=M.M,z=Math.min(960/(m.w+60),560/(m.a+210)),c=q.has('cerca');V.fj=c?[M.S.j[0].x,M.S.j[0].y,1.25]:[m.w/2,m.a+110-280/z,z];
+    V.cuadro(0,1);await new Promise(r=>setTimeout(r,+q.get('esp')||350));for(let i=0;i<4;i++)V.cuadro(.1,1);V.A.render();const g=document.createElement('img');g.src=V.A.canvas.toDataURL('image/jpeg',.85);const f=document.createElement('figure');f.append(g,(m.n||'')+' '+n+' '+m.t+' '+JSON.stringify(V.vr||'')+' '+(m.q||'')+' '+m.w+'x'+m.h+' lugares '+m.s.length);document.querySelector('#G').append(f);M.libre();V.M=null;E.textContent=n;await new Promise(r=>setTimeout(r,30));
+  }
+  E.textContent='Listo '+l.length+' webgl '+V.A.renderer.name+' '+(V.wa?.U?'agua nueva':'agua simple');
+}catch(e){E.textContent='Error '+(e.stack||e);}
+</script></html>

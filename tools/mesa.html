@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Mesa de prueba</title>
+<style>body{margin:0;display:flex;flex-wrap:wrap;height:100vh;background:#222}iframe{border:0;flex:1 1 45%;height:100%;min-width:300px}.d iframe{height:50%}button{position:fixed;left:50%;top:0;z-index:2}</style>
+<button id="M">Sumar jugador</button>
+<script>
+const q=new URLSearchParams(location.search),s=q.get('sala')||'PRUEBA7';let n=0;
+const OIDO=(f,n)=>{
+  const l=document.createElement('ol');l.id='O'+n;l.setAttribute('aria-label','Sonidos '+n);l.style.cssText='position:fixed;left:0;bottom:0;max-height:45%;overflow:auto;background:#000a;color:#fff;font:12px monospace;z-index:3;margin:0;padding-left:30px';document.body.append(l);
+  const D=k=>{const d=f.contentDocument,e=document.createElement('li');e.textContent=k+' | reloj '+(d.querySelector('#HS')?.textContent||'-')+' '+(d.querySelector('#HR')?.textContent||'');l.prepend(e);while(l.children.length>60)l.lastChild.remove();};
+  const P=()=>{const w=f.contentWindow;if(!w.AudioContext||w.oid)return;w.oid=1;const U=new WeakMap(),B=new WeakMap(),F=w.fetch;w.fetch=async(...a)=>{const r=await F(...a),A=r.arrayBuffer.bind(r);r.arrayBuffer=async()=>{const b=await A();U.set(b,String(a[0]).split('/').pop());return b;};return r;};
+    const X=w.BaseAudioContext.prototype,G=X.decodeAudioData;X.decodeAudioData=function(b){const u=U.get(b);return G.call(this,b).then(r=>{B.set(r,u);return r;});};
+    const S=w.AudioBufferSourceNode.prototype,T=S.start;S.start=function(a,o){D(B.get(this.buffer)+(o?' desde '+o.toFixed(1):''));return T.apply(this,arguments);};
+    const M=w.HTMLMediaElement.prototype,Y=M.play;M.play=function(){const r=Y.call(this);r.then(()=>D('pista '+this.src.split('/').pop()),e=>D('pista no '+e.name));return r;};};
+  f.addEventListener('load',P);const v=setInterval(()=>{if(f.contentWindow?.location.href!=='about:blank'){P();if(f.contentWindow.oid)clearInterval(v);}},5);
+};
+const MANDO=f=>{
+  const l=document.createElement('ol'),b=document.createElement('div'),G={connected:true,index:0,id:q.get('mando')||'Xbox Controller',mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0})),vibrationActuator:{playEffect:(t,p)=>{A('mando '+t+' '+p.duration+' ms fuerza '+p.strongMagnitude.toFixed(2));return Promise.resolve('complete');}}},A=t=>{const e=document.createElement('li');e.textContent=t;l.prepend(e);while(l.children.length>25)l.lastChild.remove();};
+  l.setAttribute('aria-label','Vibracion');l.style.cssText='position:fixed;right:0;top:0;width:250px;height:50%;overflow:auto;background:#000a;color:#fff;font:12px monospace;z-index:3;margin:0;padding-left:30px';b.style.cssText='position:fixed;right:0;bottom:0;width:250px;z-index:3;display:flex;flex-wrap:wrap;gap:3px';
+  const P=(n,x)=>{const e=document.createElement('button');e.textContent=n;e.style.position='static';e.onpointerdown=()=>x(1);e.onmousedown=v=>v.preventDefault();e.onpointerup=()=>setTimeout(()=>x(0),260);b.append(e);};
+  ['A','B','X','Y','LB','RB','LT','RT','Vista','Menu','L3','R3','Arriba','Abajo','Izq','Der'].forEach((n,i)=>P('M '+n,x=>{G.buttons[i]={pressed:!!x,value:x};}));
+  [['Camina der',0,1],['Camina izq',0,-1],['Mira der',2,1],['Mira izq',2,-1],['Mira arriba',3,-1]].forEach(([n,i,v])=>P('M '+n,x=>{G.axes[i]=x*v;}));P('M Mira 45',x=>{G.axes[2]=.7*x;G.axes[3]=-.7*x;});
+  document.body.append(l,b);setInterval(()=>{const w=f.contentWindow;if(!w?.navigator||w.mdo)return;w.mdo=1;if(q.get('mando')!=='no')w.navigator.getGamepads=()=>[G];w.navigator.vibrate=p=>{A('telefono '+JSON.stringify(p));return true;};},5);
+};
+const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?'+(q.has('menu')?'':'sala='+s+'&')+'nombre=Jugador'+n+(q.has('local')?'&local=1':'')+(q.has('tactil')?'&tactil=1':'');if(q.has('alto'))f.style.cssText=`flex:none;width:${q.get('ancho')||844}px;height:${q.get('alto')}px`;if(q.has('enlace')&&n>1){const w=document.querySelector('iframe').contentWindow.location;f.src='../?nombre=Jugador'+n+(q.has('local')?'&local=1':'')+(q.get('enlace')||w.hash);}document.body.append(f);if(q.has('mando')&&n===1)MANDO(f);if(q.has('oido'))OIDO(f,n);if(q.has('borde'))f.onload=()=>{const e=f.contentDocument.documentElement.style,h=q.get('ancho')<700;e.setProperty('--st',h?'44px':'0px');e.setProperty('--sl',h?'0px':'44px');e.setProperty('--sr',h?'0px':'44px');e.setProperty('--sa','21px');};document.body.className=n>2?'d':'';};
+document.querySelector('#M').onclick=S;for(let i=0;i<(q.get('n')||2);i++)S();
+</script></html>

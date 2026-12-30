@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba con la pestana oculta</title>
+<style>body{margin:0;font:14px monospace;background:#123;color:#fff}iframe{border:0;width:49%;height:330px}button{font-size:18px}</style>
+<button id="B">Empezar</button> <span id="E"></span><div id="F"></div><ol id="L"></ol>
+<script type="module">
+import{PU_CADA}from'../lib/Pulso.js';
+const q=new URLSearchParams(location.search),MI=+(q.get('min')||6),Q=s=>document.querySelector(s);
+if(q.has('tapa')){document.title='Tapa';Q('#B').remove();let n=MI*60;PU_CADA(()=>{Q('#E').textContent='Tapa, se cierra en '+n;if(!n--)close();},1000);}
+else{
+  const F=n=>{const f=document.createElement('iframe');f.title='Jugador '+n;f.src='../?local=1&nombre=Jugador'+n;Q('#F').append(f);f.onload=()=>{const v=PU_CADA(()=>{const b=[...f.contentDocument.querySelectorAll('.bt')].find(b=>b.textContent==='Jugar');if(b&&!f.ya){f.ya=1;b.click();}},500);};return f;};
+  const V=f=>{const d=f?.contentDocument;return!d?'-':d.querySelector('.bu h4')?.textContent||'jugando '+(d.querySelector('#HR')?.textContent||'')+' '+(d.querySelector('#HN')?.textContent||'');};
+  const A=F(1);let B=null,a=0,b=0,s=0,oc=0;setInterval(()=>a++,1000);PU_CADA(()=>{b++;if(document.hidden)oc++;},1000);
+  const D=t=>{const e=document.createElement('li');e.textContent=t;Q('#L').append(e);};
+  Q('#B').onclick=()=>{
+    open('?tapa&min='+MI,'_blank');a=b=oc=0;let m=0;
+    PU_CADA(()=>{if(++s%60===0){D(`min ${++m} oculta ${oc} s | comun ${a} | pulso ${b} | 1: ${V(A)} | 2: ${V(B)}`);a=b=oc=0;if(m===MI-1){B=F(2);D('entra otro jugador');}}},1000);
+    PU_CADA(()=>{if(B&&!B.v_&&V(A).startsWith('Empieza')){B.v_=1;A.contentWindow.navigator.serviceWorker.ready.then(r=>setTimeout(()=>r.getNotifications().then(l=>D('avisos '+l.map(n=>n.title+': '+n.body).join()+' permiso '+Notification.permission)),900));}},500);
+  };
+}
+</script></html>
