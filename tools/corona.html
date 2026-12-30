@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#1b2838;color:#fff;font:13px sans-serif}#J{position:fixed;left:-3000px;width:960px;height:560px}#G{display:grid;grid-template-columns:repeat(auto-fill,170px);gap:6px;padding:6px}figure{margin:0}canvas{display:block}.m{color:#ff8080}</style>
 <div id="J"></div><p id="E">Cargando</p><div id="G"></div>
 <script type="module">
-import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{PIEL}from'./src/Piel.js';
+import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{PI as PIEL}from'./src/Piel.js';
 const E=document.querySelector('#E'),V=new Vista(),P=t=>new Promise(r=>setTimeout(r,t));let mal=0,n=0;V.baja=1;
 try{
   await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
