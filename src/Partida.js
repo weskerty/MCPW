@@ -91,7 +91,7 @@ export class Partida{
   async envia(p,sube=1){
     const M=this.M;this.suelta();if(sube){this.ep++;this.sal=null;}
     const e=this.ep,g=this.g,t=M.S.t,f=M.foto(),z=await MU_COMPRIME(f),n=Math.ceil(z.length/TZ),s=Math.random().toString(36).slice(2,8);
-    for(let i=0;i<n;i++){const d={k:'f',w:this.vr,e,g,s,i,n,x:z.slice(i*TZ,i*TZ+TZ)};p?this.red.a(p,d):this.red.todos(d);if(i%8===7)await new Promise(r=>setTimeout(r,30));}
+    for(let i=0;i<n&&this.red;i++){const d={k:'f',w:this.vr,e,g,s,i,n,x:z.slice(i*TZ,i*TZ+TZ)};p?this.red.a(p,d):this.red.todos(d);if(i%8===7)await new Promise(r=>setTimeout(r,30));}
   }
   async recibe(p,d){
     if(!RV_I(1,120)(d.n)||!RV_I(0,d.n-1)(d.i)||!RV_I(1,1e6)(d.e)||!RV_I(1,2147483647)(d.g)||typeof d.s!=='string'||d.s.length>12||typeof d.x!=='string'||d.x.length>TZ)return;const k=p+d.s,t=this.tr.get(k)||{c:[],h:0,n:d.n};if(t.n!==d.n)return;if(t.c[d.i]==null){t.c[d.i]=d.x;t.h++;}this.tr.set(k,t);
