@@ -62,7 +62,7 @@ for i in range(5):
     AN(f'plasma_{i+1}',10,5,lambda f,r=r,i=i:F(PUA(r*1.1,9,.62,i*9+int(f*5)),'#5a35d8')+F(PUA(r*.82,8,.6,i*7+int(f*5)+1),'#59d0ff')+F(E(0,0,r*.42),'#f0fdff'),r*2.7,r*2.7,2)
 UN('humo_1',puff(NUBE(19,31,7),'#e9e6e0','#a9a49a',.9),50,z=2)
 for i in range(4):
-    AN(f'llama_{i+1}',50,10,lambda f,i=i:llama(f,i+1),52,60,1.9,0,2)
+    AN(f'llama_{i+1}',50,10,lambda f,i=i:llama(f,i+1),52,60,2.3,0,2)
     r=(18,11,8,17)[i];AN(f'veneno_{i+1}',15,5,lambda f,r=r,i=i:puff(NUBE(r*(.9+.1*sin(f*2*pi)),i+21,7,f*.5),'#b7d255','#6f8f2c',.92)+F(E(-r*.2,r*.1,r*.1),'#e9f7a8')+F(E(r*.3,-r*.2,r*.14),'#e9f7a8'),r*2.7,r*2.7,1.8)
     UN(f'gota_{i+1}',gota((11,9,8,6)[i],'#ffffff','#c9d8e0',1.5,(0,18,-20,8)[i]),36,44)
     UN(f'pelo_{i+1}',(G(F('M-8,0C-4,-4 4,-4 8,0C4,2.4 -4,2.4 -8,0Z','#cfd8c4')+P('M-7,0L7,0','#7d9f8d',.8),0,0,20*i) if i%2 else P('M-7,3L7,-3M-4,-1.6L-2.4,3.4M0,-3L1.4,2M3.6,-4L5,0','#f1ecd8',1.6)),22,20)

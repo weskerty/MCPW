@@ -106,7 +106,7 @@ Para verlo, servi la carpeta con cualquier servidor estatico (`python3 -m http.s
 
 - `index.html?mapa=mi_mapa` y Practicar: juega ese mapa contra bots. Tambien vale `?mapa=azar-abc-2`.
 - `tools/galeria.html?m=mi_mapa`: una foto del mapa entero. Con `?todos` muestra todos, con `?azar=12` doce al azar, con `&cerca` de cerca y con `&roto` despues de varias explosiones.
-- `tools/mesa.html?n=2&local=1`: dos jugadores en la misma pantalla, sin internet.
+- `tools/mesa.html?n=2&local=1`: dos jugadores en la misma pantalla, sin internet.  Con `&otra=/CARPETA/` el segundo abre la web melliza, si esta en el mismo dominio.
 - `tools/red.html`: dice si la red deja conectar equipos.
 
 Si ya lo habias abierto, el juego guarda la version anterior: toca "Version nueva lista" en el menu.
