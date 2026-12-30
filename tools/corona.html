@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Corona, emotes y chat</title><base href="../">
+<style>body{margin:0;background:#1b2838;color:#fff;font:13px sans-serif}#J{position:fixed;left:-3000px;width:960px;height:560px}#G{display:grid;grid-template-columns:repeat(auto-fill,170px);gap:6px;padding:6px}figure{margin:0}canvas{display:block}.m{color:#ff8080}</style>
+<div id="J"></div><p id="E">Cargando</p><div id="G"></div>
+<script type="module">
+import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{PIEL}from'./src/Piel.js';
+const E=document.querySelector('#E'),V=new Vista(),P=t=>new Promise(r=>setTimeout(r,t));let mal=0,n=0;V.baja=1;
+try{
+  await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
+  const M=new Mundo(VS_R.mapas,{m:'cancha',r:7,j:[{id:'a',n:'Rey'},{id:'b',n:'Otro'}]});for(let i=0;i<70;i++)M.paso(0,[]);M.S.j[0].pu=2;await V.mundo(M);V.cuadro(0,1);await P(400);V.cuadro(.1,1);
+  const p=V.pg.get(0),F=async(t,f)=>{
+    p.ek=null;p.em.visible=false;if(p.gl)p.gl.fin=0;f();for(let i=0;i<12;i++)V.cuadro(.08,1);V.A.render();
+    const c=document.createElement('canvas'),g=p.m.getGlobalPosition(),k=V.A.canvas.width/V.A.screen.width,z=p.m.worldTransform.a,w=170;c.width=w;c.height=210;c.getContext('2d').drawImage(V.A.canvas,(g.x-w/2/1.4*z)*k,(g.y-175/1.4*z)*k,w/1.4*z*k,210/1.4*z*k,0,0,w,210);
+    const a=V.cr.getBounds(),b=[p.em,p.ga,p.gl,p.tx,p.vo].filter(x=>x?.visible).map(x=>x.getBounds()),s=b.some(b=>Math.min(a.maxX,b.maxX)-Math.max(a.minX,b.minX)>1&&Math.min(a.maxY,b.maxY)-Math.max(a.minY,b.minY)>1);n++;if(s)mal++;
+    const e=document.createElement('figure');e.className=s?'m':'';e.append(c,t+(s?' TAPA':' bien'));document.querySelector('#G').append(e);await P(20);
+  };
+  await F('sola',()=>{});for(let i=0;i<PIEL.em.length;i++)await F('emote '+i,()=>p.emote(i));await F('chat',()=>p.dice('Hola, que tal el tiro ese'));await F('chat largo',()=>p.dice('Este es un mensaje bastante largo para ver que la corona quede arriba del globo de texto y no lo tape nunca'));
+  E.textContent='Listo '+n+' casos, '+mal+' tapados';
+}catch(e){E.textContent='Error '+(e.stack||e);}
+</script></html>

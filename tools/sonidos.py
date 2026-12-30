@@ -267,11 +267,7 @@ def CIC(x,d):n=int(d*SR);f=len(x)-n;w=np.linspace(0,1,f);y=x[:n].copy();y[:f]=y[
 def AMB(z,d,f):return CIC(f(d+3),d)
 @s('amb_bosque')
 def _(z,i):
-    def f(d):
-        y=BP(z.n(d),250,1400)*(.6+.4*np.sin(TP*t_(d)/9))*.35;l=[(0,y)]
-        for _ in range(26):
-            o=z.u(0,d-1.3);a=z.u(2300,4300);l.append((o,SU(*[(j*z.u(.1,.17),OS(GE(.09,a*z.u(.9,1.1),a*z.u(1,1.35)))*EV(.09,.012,30)*z.u(.05,.16)) for j in range(int(z.u(2,6)))])))
-        return SU(*l)[:int(d*SR)]
+    def f(d):t=t_(d);return BP(z.n(d),160,700)*(.6+.4*np.sin(TP*t/9))+LP(z.n(d),1100)*np.clip(np.sin(TP*t/5.3+2*np.sin(TP*t/17)),0,1)**2*.5
     return AMB(z,26,f)
 @s('amb_frio')
 def _(z,i):
@@ -284,7 +280,7 @@ def _(z,i):
     return AMB(z,26,f)
 @s('amb_seco')
 def _(z,i):
-    def f(d):t=t_(d);c=np.maximum(0,np.sin(TP*t/3.1))**2;return BP(z.n(d),180,700)*(.7+.3*np.sin(TP*t/6))*.7+BP(z.n(d),5200,6600)*(.5+.5*np.sign(np.sin(TP*24*t)))*c*.16
+    def f(d):t=t_(d);return BP(z.n(d),180,700)*(.7+.3*np.sin(TP*t/6))*.7
     return AMB(z,26,f)
 def BR(f,d,b=0):
     n=int(d*SR);t=t_(d);q=f*(1+.004*np.sin(TP*5.3*t)*np.minimum(1,t*3)-b*t/d-.02*np.exp(-t*40));y=OS(q,'z')+OS(q*1.004,'z')+OS(q*.5,'c')*.25;return LP(y*.4,min(9000,f*5.5+900))*CU(d,[(0,0),(min(.4,.02/d),1),(.75,.8),(1,0)])
@@ -295,13 +291,13 @@ def TB(k,z=None):
     y={'kick':lambda:SA(OS(GE(.32,150,46,.35))*EV(.32,.001,9)*1.5+HP(z.n(.32),2500)*EV(.32,.0004,200)*.3,1.8),
     'snare':lambda:HP(z.n(.24),1300)*EV(.24,.0008,17)*1.2+OS(GE(.24,230,165))*EV(.24,.001,24)*.7,
     'palma':lambda:SU(*[(o,BP(z.n(.2),900,3600)*EV(.2,.0006,26 if o>.02 else 120)*1.3) for o in(0,.011,.023)]),
-    'hat':lambda:HP(z.n(.06),7500)*EV(.06,.0005,75),'hatb':lambda:HP(z.n(.25),7000)*EV(.25,.0005,13)*.8,
+    'hat':lambda:BP(z.n(.06),3000,6000)*EV(.06,.001,95)*.55,'hatb':lambda:HP(z.n(.25),7000)*EV(.25,.0005,13)*.8,
     'plato':lambda:HP(z.n(1.5),4200)*EV(1.5,.001,2.6)*.8,
     'conga':lambda:OS(GE(.24,330,250,.3))*EV(.24,.001,17)+BP(z.n(.24),800,2400)*EV(.24,.0005,70)*.4,
     'congab':lambda:OS(GE(.3,215,170,.3))*EV(.3,.001,13)+LP(z.n(.3),900)*EV(.3,.0005,60)*.4,
     'cen':lambda:(OS(np.full(int(.14*SR),845.),'c')+OS(np.full(int(.14*SR),562.),'c'))*EV(.14,.0005,30)*.3,
-    'gl':lambda:SU(*[(j*.0135,BP(z.n(.012),3200,8200)*EV(.012,.001,130)*(.5+.05*j)) for j in range(13)]),
-    'gc':lambda:SU(*[(j*.010,BP(z.n(.010),3600,8600)*EV(.010,.001,150)*.8) for j in range(5)])}[k]()
+    'gl':lambda:SU(*[(j*.0135,BP(z.n(.012),1300,3000)*EV(.012,.001,130)*(.5+.05*j)) for j in range(13)]),
+    'gc':lambda:SU(*[(j*.010,BP(z.n(.010),1500,3200)*EV(.010,.001,150)*.8) for j in range(5)])}[k]()
     TC[k]=y;return y
 def BA(f,d):t=t_(d);return SA((OS(np.full(len(t),f))*1+OS(np.full(len(t),f),'z')*.35)*EV(d,.004,2.2/d),1.5)
 def OR(f,d):t=t_(d);v=1+.0035*np.sin(TP*6.4*t);return (OS(f*v)*.6+OS(2*f*v)*.4+OS(3*f*v)*.25+OS(4*f*v)*.12)*CU(d,[(0,0),(min(.3,.008/d),1),(.85,.9),(1,0)])
@@ -344,7 +340,7 @@ def TEMA(k,bpm,ton,ac,bas,bat,gui,mel,le=LE,gan=(1,1,1,1),vu=1):
         if n is None:an=None;continue
         f=N_(gr(n)+12+(1 if isinstance(n,float) and n%1 else 0)) if not isinstance(n,str) else N_(int(n));y=le(f,d*q*.94,an) if le is LE else le(f,d*q*.94);an=f
         PO(o,y,.34*gan[3],.05);PO(o+3,y,.09*gan[3],-.6);PO(o+6,y,.045*gan[3],.6)
-    return np.stack([SA(HP(c,30)*vu*.8,1.25) for c in Y])
+    return np.stack([LP(SA(HP(c,30)*vu*.8,1.25),3000,1) for c in Y])
 def FR(b,l):
     r=[];o=b*16
     for n,d in l:

@@ -41,9 +41,10 @@ class Ave{
   dice(t){
     this.gl?.destroy({children:true});const c=this.gl=new CO(),x=new TX({text:t,style:{fontFamily:PI_.f1,fontWeight:'500',fontSize:26,fill:0x17324f,wordWrap:true,wordWrapWidth:380,align:'center'}});
     x.scale.set(.5);x.anchor.set(.5,1);x.y=-78;const w=x.width/2+9,h=x.height+10;
-    c.addChild(new GF().roundRect(-w,-78-h+5,w*2,h,9).fill(0xffffff).poly([-6,-73,6,-73,0,-65]).fill(0xffffff),x);this.m.addChild(c);c.fin=this.V.t+3+t.length*.06;
+    c.addChild(new GF().roundRect(-w,-78-h+5,w*2,h,9).fill(0xffffff).poly([-6,-73,6,-73,0,-65]).fill(0xffffff),x);this.m.addChild(c);c.fin=this.V.t+3+t.length*.06;c.al=h-5;
   }
   emote(k){this.ek=k;this.et=this.V.t;}
+  tope(v){return max(v?68:40,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
   ver(j,x,y,an){
     const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='libre'?1:T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<=T.h:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
@@ -56,7 +57,7 @@ class Ave{
     if(this.hp!==j.v){this.hp=j.v;const p=min(1,j.v/RG_VIDA);this.ba.clear().roundRect(-23,-48,46,8,4).fill(0x10233c).roundRect(-21.5,-46.5,43*max(.02,p),5,2.5).fill(p>.6?0x62d63a:p>.3?0xffc528:0xff4a3f);}
     this.es.visible=vi&&j.st.es>0;if(this.es.visible)this.es.scale.set(1+sin(t*5)*.03);
     this.g.alpha=vi&&j.st.pr&&(t*9|0)%2?.35:1;
-    this.fl.visible=vi&&!h&&T.i===this.i&&T.f!=='final';this.fl.y=(V.rey===this.i?-106:-84)+sin(t*6)*4;
+    this.fl.visible=vi&&!h&&T.i===this.i&&T.f!=='final';this.fl.y=-this.tope(1)-(V.rey===this.i?38:16)+sin(t*6)*4;
     const A=V.arma(j,this.i),D=yo&&vi&&A?AR[A]:null,b=vi?V.M.B(j):null,v=b?b.linvel():{x:0,y:0},q=D?'_'+D.q:'';
     let k='quieto'+q,c,giro=0;
     if(!vi)k='';else if(T.f==='final'&&!T.em&&!yo)k=V.M.GANA().includes(this.i)?'gana':'pierde';
@@ -95,7 +96,7 @@ export class Vista{
   }
   tt(k){return this.TT[k]??=TE.from(this.TI[k]);}
   async mundo(M){
-    this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
+    this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.al=68;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,T=VS_R.temas[m.t],tm=T.su||m.t;this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
     if(T.x&&!this.TI[tm+'cielo']){this.TI[tm+'cielo']=FN.FN_CIELO(T);for(let i=1;i<6;i++)this.TI[tm+'trozo_'+i]=FN.FN_CHISPA(T.part[i%T.part.length],i);}
@@ -252,7 +253,7 @@ export class Vista{
   }
   corona(dt,k){
     const S=this.M.S,l=S.j.map((j,i)=>[j,i]).filter(([j])=>!j.out&&j.pu>0).sort((a,b)=>RG_ORD(a[0],b[0])||a[1]-b[1])[0],c=this.cr,t=this.t;if(c.parent!==this.mar)this.mar.addChild(c);
-    if(!l){this.rey=-1;c.visible=false;return;}const[j,i]=l,q=j.b!=null?this.en(j,k):[j.x,j.y],X=q[0],Y=q[1]-(j.b!=null?68:40),f=this.rey===i&&!this.rv?1:1-.004**dt;
+    if(!l){this.rey=-1;c.visible=false;return;}const[j,i]=l,q=j.b!=null?this.en(j,k):[j.x,j.y],X=q[0],Y=q[1]-(this.al+=((this.pg.get(i)?.tope(j.b!=null)??68)-this.al)*(1-1e-5**dt)),f=this.rey===i&&!this.rv?1:1-.004**dt;
     if(!c.visible){c.qx=X;c.qy=Y;this.rv=0;}else if(this.rey!==i)this.rv=1;this.rey=i;c.visible=true;c.qx+=(X-c.qx)*f;c.qy+=(Y-c.qy)*f;if(this.rv&&hypot(X-c.qx,Y-c.qy)<14)this.rv=0;
     c.position.set(c.qx,c.qy-abs(sin(t*3))*4);c.rotation=this.rv?t*9:sin(t*3)*.12;c.scale.set(this.rv?1.3:1);if(Math.random()<dt*(this.rv?24:2.2))this.P(LA.fx,'estrella_'+(1+(Math.random()*2|0)),c.x+RN(-16,16),c.y-RN(0,20),0,-16,{v:.5,z:.55,tint:0xfff3a8});
   }
