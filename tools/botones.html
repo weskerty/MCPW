@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba de menus</title>
+<style>body{margin:0;background:#222;color:#fff;font:14px monospace}iframe{border:0;display:block}ol{margin:0;padding:8px 30px}.m{color:#ff8080}</style>
+<ol id="L"></ol>
+<script>
+const q=new URLSearchParams(location.search),T=(q.get('t')||'1280x720,1920x950,1024x600,800x360,360x640').split(',').map(x=>x.split('x').map(Number)),O=q.has('oscuro'),E=t=>new Promise(r=>setTimeout(r,t));
+const DI=(t,m)=>{const e=document.createElement('li');e.textContent=t;e.className=m?'m':'';document.querySelector('#L').append(e);};
+const PASOS=[['menu'],['ropa','Ropa'],['ropa cuerpo','Cuerpo'],['','Listo'],['opciones','Opciones'],['','✕'],['jugadas','Mejores jugadas'],['','✕'],['con amigos','Con amigos'],['sala','Crear sala privada'],['','Cancelar'],['','Practicar'],['emotes','#BE'],['','✕'],['armas','#BW'],['','✕'],['menu de partida','#BM']];
+const MIDE=(d,c)=>[...c.map(e=>[e.clientWidth,e.clientHeight,Math.max(0,e.scrollWidth-e.clientWidth),Math.max(0,e.scrollHeight-e.clientHeight)].join()),...[...d.querySelectorAll('#P button')].map(b=>b.offsetLeft+','+b.offsetTop+','+b.offsetWidth+','+b.offsetHeight)].join(' ');
+(async()=>{
+  let mal=0,n=0;
+  for(const[w,h]of T){
+    const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;color-scheme:${O?'dark':'light'}`;f.src='../?local=1&nombre=Prueba'+(w<900?'&tactil=1':'');document.body.append(f);
+    let d;for(let i=0;i<150&&!(d=f.contentDocument)?.querySelector('#MM');i++)await E(200);await E(700);
+    const W=f.contentWindow;for(const s of d.styleSheets){const M=[];const V=(r,x)=>{for(const y of r)if(y.cssRules?.length&&!y.selectorText)V(y.cssRules);else if(y.selectorText?.includes(':active'))M.push(y.cssText.replaceAll(':active','.act'));};V(s.cssRules);M.forEach(m=>s.insertRule(m,s.cssRules.length));}
+    const B=t=>t[0]==='#'?d.querySelector(t):[...d.querySelectorAll('#P button')].find(b=>b.textContent===t);
+    let pa=0,u=[];
+    for(const[k,t]of PASOS){
+      if(t){const b=B(t);if(!b){u.push(k+': falta '+t);continue;}b.click();await E(t==='Practicar'?1500:350);}
+      if(!k)continue;
+      const c=[...d.querySelectorAll('#P,#P *')].filter(e=>/auto|scroll/.test(W.getComputedStyle(e).overflow)),a=MIDE(d,c),l=c.filter(e=>e.scrollWidth>e.clientWidth);if(l.length)u.push(k+': barra de costado en '+(l[0].className||l[0].id));
+      let z=[];for(const b of d.querySelectorAll('#P button:not(:disabled)')){n++;pa++;const g=b.getBoundingClientRect();b.classList.add('act');const m=MIDE(d,c),i=b.getBoundingClientRect();b.classList.remove('act');if(m!==a||i.width>g.width+.1||i.height>g.height+.1)z.push(b.textContent||b.title);}
+      if(z.length)u.push(k+': '+z.length+' botones mueven el panel ('+z.slice(0,3)+')');
+    }
+    mal+=u.length;const s=W.getComputedStyle(d.documentElement).colorScheme;DI(w+'x'+h+' '+(W.matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro')+' esquema '+s+' '+pa+' botones '+(u.length?'MAL '+u.join(' | '):'bien'),u.length);
+    if(!q.has('deja'))f.remove();
+  }
+  DI('Listo: '+n+' botones, '+mal+' fallas',mal);
+})();
+</script></html>
