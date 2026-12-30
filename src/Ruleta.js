@@ -22,6 +22,8 @@ export class Ruleta{
     const t=performance.now(),k=''+cf;
     if(this.k!==m){this.k=m;const l=MP_LISTA(this.RE).filter(x=>x[2]&&x[0]!==m).map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,8);this.l=[m,...l].map(x=>[LAM(this.RE,x,this.foto,()=>this.p=-1),RU_MAPA(this.RE,x)]);this.t=[t,max(0,ms-a)];this.z=-1;this.fi=0;}
     if(this.cf!==k){this.cf=k;const x=this.t[0]+this.t[1],i=max(t,x);const o=this.o=[this.que(cf)];while(o.length<18){const q=this.que(RG_SALE(4));if(q!==o[0])o.unshift(q);}this.u=[i,max(0,t+ms-b-i)];this.y=-1;this.fi=0;}
+    if(Math.abs(t+ms-this.f)>600&&!this.fi){const T=this.t,U=this.u;if(!this.x)T[1]=max(0,t+ms-a-T[0]);if(!this.x||U[0]>t)U[0]=max(t,T[0]+T[1]);if(!this.w)U[1]=max(0,t+ms-b-U[0]);}
+    this.f=t+ms;
     if(!this.vi){this.vi=1;this.F();}
   }
   F(){
