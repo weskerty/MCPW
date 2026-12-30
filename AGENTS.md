@@ -227,7 +227,8 @@ Todo sale de programas en `tools/*.py`, asi cualquier dibujo se cambia editando 
 - El estilo es collage callejero: recortes con borde de papel, trazo negro grueso, colores planos (`--ro`, `--am`, `--ce`, `--ve` en `src/estilo.css`), aerosol y cinta.
 - `src/Pose.js` anima el pinguino como un titere: `POSE` da el angulo de cada parte segun la animacion y `PO_PIEZAS` las arma. Las animaciones son `quieto`, `camina`, `salta`, `cae`, `tira`, `duele`, `muere`, `nace`, `gana`, `pierde`, `saluda`.
 - Ropa: cuatro lugares, cabeza, cuerpo, pies y cara. El 0,0 es el punto de apoyo. Agrega siempre al final: la ropa de cada jugador es un numero de orden. Un nombre que empieza con `capa_` va detras del cuerpo.
-- Musica: cada tema es una llamada a `TEMA` con acordes, bajo, bateria y melodia por grados de la escala.
+- Musica: cada tema es una llamada a `TEMA` con acordes, bajo, bateria y melodia por grados de la escala. Las clasicas usan `CLA`: secciones con voces, acordes, acompanamiento y ritmo; sus notas estan en `tools/partituras.py`, compas por compas (nota, octava y duracion en semicorcheas), y falla con Error Compas si un compas no suma. Obra nueva: solo de dominio publico y anotada en `LICENCIAS.md`. Al sumar una, subir `musica=` al final de `sonidos.py`.
+- En la partida suena una al azar y al terminar otra distinta. Solo se baja la que suena; las dos primeras quedan guardadas para jugar sin conexion.
 - No sumar nada bajado de internet sin anotarlo en `LICENCIAS.md` con autor, enlace, licencia y fecha. Solo licencias que permitan vender, cambiar y repartir: CC0, CC BY, OFL, MIT, Apache.
 - No usar nombres, dibujos, sonidos, mapas ni frases de otros juegos o marcas.
 

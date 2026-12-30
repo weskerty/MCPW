@@ -25,3 +25,19 @@ Las letras estan recortadas a los signos que usa el juego. Los emojis son los de
 Ropa, armas, iconos, efectos, objetos, carteles, sonidos, musicas y mapas se hicieron para este juego. Los dibujos salen de codigo en `tools/*.py`, los sonidos y las musicas se sintetizan en `tools/sonidos.py` sin grabaciones de nadie, y los mapas estan en `mapas/`.
 
 Poly Haven tambien pone las texturas de cajas, bloques y paredes de los objetos y del menu.
+
+## Musicas clasicas
+
+Obras de dominio publico, tocadas con arreglo propio por `tools/sonidos.py`. Las notas estan en `tools/partituras.py` y se leyeron de estas ediciones; no se uso ninguna grabacion, MIDI ni arreglo de otro juego.
+
+| Archivo | Obra | Autor y ano | De donde salen las notas |
+|---|---|---|---|
+| `musica2` | Galop infernal (Can-can), de Orfeo en los infiernos | Jacques Offenbach, 1858 | [Obertura de Carl Binder, 1860](https://archive.org/details/imslp-to-offenbachs-opera-orphe-aux-enfers-binder-carl) |
+| `musica3` | Rondo alla Turca, K. 331 | Wolfgang Amadeus Mozart, 1783 | [Mutopia 108, dominio publico](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108) |
+| `musica4` | Danza de los mirlitones, de El cascanueces | Piotr Chaikovski, 1892 | [Schirmer, 1922](https://archive.org/details/nutcrackersuiteo00tcha) |
+| `musica5` | Danza de los pequenos cisnes, de El lago de los cisnes | Piotr Chaikovski, 1877 | [Partitura de orquesta](https://archive.org/details/imslp-lake-ballet-op20-tchaikovsky-pyotr) |
+| `musica6` | She'll Be Coming 'Round the Mountain | Tradicional, decada de 1890 | [The American Songbag, 1927, pagina 372](https://archive.org/details/americansongbag00carl) |
+| `musica7` | London Bridge Is Falling Down | Tradicional, melodia impresa en 1879 | [Melodia en Wikipedia](https://en.wikipedia.org/wiki/London_Bridge_Is_Falling_Down) |
+| `musica8` | Marcha funebre, Op. 35 | Frederic Chopin, 1839 | [Edicion de 1903](https://archive.org/details/b10004877) |
+| `musica9` | Coro nupcial, de Lohengrin | Richard Wagner, 1850 | [Transcripcion de Charles Oberthur, 1900](https://archive.org/details/bridalchorusfrom1900wagn2) |
+| `musica10` | Obertura en miniatura, de El cascanueces | Piotr Chaikovski, 1892 | [Schirmer, 1922](https://archive.org/details/nutcrackersuiteo00tcha) |

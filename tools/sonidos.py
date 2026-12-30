@@ -1,5 +1,6 @@
 import sys,os,json,math,zlib
 import numpy as np,lameenc
+from partituras import P,NO,NB
 from multiprocessing import Pool
 from scipy.signal import butter,sosfilt,fftconvolve
 R=sys.argv[1] if len(sys.argv)>1 else 'recursos/'
@@ -307,12 +308,13 @@ def LE(f,d,g=None):
     q*=1+.009*np.sin(TP*5.8*t)*np.clip((t-.12)*6,0,1);return LP(OS(q,'.32')*.5+OS(q*1.005,'z')*.35,3600)*CU(d,[(0,0),(min(.3,.01/d),1),(.8,.8),(1,0)])
 def PL(f,d,z,b=.5):return KS(f,d,z,b)*EV(d,.001,1.2/d)*2.2
 ES={'m':(0,2,3,5,7,8,10),'M':(0,2,4,5,7,9,11)}
+def PE(Y,i,x,p):
+    L=Y.shape[1]
+    while len(x):
+        m=min(len(x),L-i);Y[0,i:i+m]+=x[:m]*math.cos((p+1)*math.pi/4)*1.41;Y[1,i:i+m]+=x[:m]*math.sin((p+1)*math.pi/4)*1.41;x=x[m:];i=0
 def TEMA(k,bpm,ton,ac,bas,bat,gui,mel,le=LE,gan=(1,1,1,1),vu=1):
     z=Z(k);q=60/bpm/4;C=len(ac);L=int(C*16*q*SR);Y=np.zeros((2,L))
-    def PO(o,x,g=1,p=0):
-        i=int(o*q*SR)%L;x=x*g
-        while len(x):
-            m=min(len(x),L-i);Y[0,i:i+m]+=x[:m]*math.cos((p+1)*math.pi/4)*1.41;Y[1,i:i+m]+=x[:m]*math.sin((p+1)*math.pi/4)*1.41;x=x[m:];i=0
+    PO=lambda o,x,g=1,p=0:PE(Y,int(o*q*SR)%L,x*g,p)
     gr=lambda n,o=0:ton+12*((n-1)//7+o)+ES['m'][(n-1)%7]
     for c,a in enumerate(ac):
         ma=a.endswith('+');a=int(a.rstrip('+'));T=[gr(a),gr(a+2)+(1 if ma else 0),gr(a+4)]
@@ -395,6 +397,89 @@ def _():
     b={('kick',.9,0):['........X.......'],('snare',.4,0):['........X.......','........X.....x.'],('hat',.2,.4):['X.x.X.x.X.x.X.x.'],('conga',.28,-.5):['...x..x....x..x.']}
     q=FR(0,[(5,4),(6,2),(5,2),(3,6),(None,2)])+FR(1,[(4,4),(5,2),(4,2),(2,6),(None,2)])+FR(2,[(3,4),(4,2),(3,2),(1,4),(3,4)])+FR(3,[(2,8),(None,8)])
     return TEMA('espera',78,57,['3','7','1','5']*3,['1-....1.5-..1...','1-....5.1-..3...'],b,('or',['....x.......x...','....x.x.....x.x.']),q+DES([(o,n+2,d) for o,n,d in q],4),le=OR,gan=(1.15,1,1.5,1.1))
+def FL(f,d):t=t_(d);q=f*(1+.004*np.sin(TP*5.2*t)*np.clip(t*5-.6,0,1));return (OS(q)+OS(2*q)*.22+OS(3*q)*.07+LP(Z('fl').n(d),2200)*.05*np.exp(-t*30))*CU(d,[(0,0),(min(.3,.02/d),1),(.8,.85),(1,0)])*.75
+def PA(f,d,z,b=.4):r=f*(int(SR/f)+.5)/SR;y=PL(f,d*r+.01,z,b);n=int(d*SR);return np.interp(np.arange(n)*r,np.arange(len(y)),y)
+INS={'br':(BR,.3,.92),'le':(LE,.34,.9),'or':(OR,.24,.9),'fl':(FL,.36,.95),'pl':(lambda f,d:PA(f,max(d,.35),Z('pl%d'%f)),.42,1),'ma':(lambda f,d:MA(f,.45,Z('ma%d'%f)),.42,1)}
+BT={'galop':{('kick',.8,0):'X...X...',('snare',.34,.1):'..x...x.',('hat',.2,.35):'..X...X.'},'galop2':{('kick',.95,0):'X...X...',('snare',.5,.1):'..X...X.',('palma',.3,-.3):'..X...X.',('hat',.22,.35):'x.X.x.X.'},
+'marcha':{('kick',.85,0):'X...x...',('snare',.34,.1):'..x.x.xx',('conga',.24,-.4):'....X...'},'marcha2':{('kick',.95,0):'X...X...',('snare',.46,.1):'..X.xxX.',('cen',.2,.4):'X...X...'},
+'suave':{('kick',.5,0):'X.......',('hat',.2,.35):'..X...X.',('conga',.2,-.4):'......x.'},'suave2':{('kick',.7,0):'X...x...',('hat',.22,.35):'x.X.x.X.',('conga',.28,-.4):'..x...x.',('palma',.2,.2):'....X...'},
+'cumbia':{('kick',.85,0):'X...X...',('gl',.3,.5):'X...X...',('gc',.26,.5):'..X...X.',('conga',.32,-.4):'......xx',('congab',.36,-.4):'....X...'},'ska':{('kick',.85,0):'X...X...',('snare',.42,.1):'....X...',('hat',.24,.35):'..X...X.'},
+'dub':{('kick',.95,0):'........X.......',('snare',.4,.1):'........X.......',('hat',.22,.35):'X.x.X.x.X.x.X.xx',('conga',.26,-.4):'...x..x.......x.'},'cisne':{('kick',.65,0):'X.......X.......',('conga',.28,-.4):'....x.......x...',('hat',.2,.35):'..x...x...x...x.'},'cisne2':{('kick',.8,0):'X.......X.....x.',('palma',.26,.2):'....X.......X...',('congab',.32,-.4):'......x.......x.',('hat',.2,.35):'..X...X...X...X.'}}
+AC={'':(0,4,7),'m':(0,3,7),'7':(0,4,7,10),'m7':(0,3,7,10),'o':(0,3,6,9)}
+def CLA(k,bpm,co,ss,gan=(1,1,1),vu=1):
+    z=Z(k);q=60/bpm/4;ss=[(s,[(i,g,p,t,NO(P[n],co)) for i,g,p,t,n in s[0]]) for s in ss];C=[max([v[4][1] for v in m]+[len(s[1].split('|'))]) for s,m in ss];Y=np.zeros((2,int((sum(C)*co*q+2)*SR)));B=0
+    PO=lambda o,x,g,p:PE(Y,int(o*q*SR),x*g,p)
+    for (s,m),c in zip(ss,C):
+        ac=s[1].split('|');fi=c==1
+        for i,g,p,t,(l,n) in m:
+            f,v,e=INS[i]
+            for o,a,d in l:
+                y=f(N_(a+t),d*q*e)*(1+.12*(o%4==0));PO(B+o,y,v*g*gan[2],p)
+                if i in('le','fl','br') and d>=2:PO(B+o+3,y,v*g*.16,-p-.4)
+        for b in range(c):
+            r=ac[b%len(ac)].split();h=co//len(r)
+            for i,x in enumerate(s[2]):
+                if x in '.-':continue
+                d=1
+                while i+d<co and s[2][i+d]=='-':d+=1
+                a=r[i//h];w=2 if a[1:2] in('#','b') and a[1:] else 1;n=(NB[a[0].lower()]+{'#':1,'b':-1}.get(a[1:2],0))%12;T=AC[a[w:]];n=n+36 if n>=4 else n+48
+                if x in '158O':PO(B+b*co+i,BA(N_(n+(T[2]-12 if x=='5' and n+T[2]>50 else T[2] if x=='5' else 12 if x=='8' else 0)),d*q*.92),.6*gan[0],0)
+                if x not in '158':
+                    for j,u in enumerate(T):
+                        u=(n+u-55)%12+55;PO(B+b*co+i,OR(N_(u),d*q*.7) if x in 'oO' else BR(N_(u),d*q*.8) if x=='b' else PA(N_(u),.32,z),{'o':.11,'O':.13,'b':.13}.get(x,.24)*gan[1],-.35 if j%2 else .4)
+            for (u,g,p),t in BT.get(s[3],{}).items():
+                for i,x in enumerate(t):
+                    if x!='.':PO(B+b*co+i,TB(u),g*(1 if x=='X' else .6),p)
+            if len(s)>4 and b==c-1:
+                for i,x in enumerate('x.xxX.XX'):
+                    if x!='.':PO(B+b*co+co-8+i,TB('snare'),.38*(1 if x=='X' else .6),.1)
+        B+=c*co
+    for i in(0,1):y=RV(Y[i],.9,.13,'cl%d'%i,3000);Y[i]=y[:Y.shape[1]]
+    Y[:,-int(.8*SR):]*=np.linspace(1,0,int(.8*SR));return np.stack([LP(SA(HP(c,30)*vu*.8,1.25),3000,1) for c in Y])
+OP='1.o.5.o.';MD='1.p.5.p.'
+@m('musica2')
+def _():
+    s='A7|D|G|D|A7|D|E7|A7';s2='A7|D|G|D|A7|D|A7|D';t='D|G|A7|D|D|G|E7 A7|D';u='G|D|G|G|D|D|G|D|G|D|G|G|D|D|G D|G';v='D|A7|D|D|A7|A7|D|A7|D|A7|D|D|A7|A7|D A7|D'
+    f=lambda a,b,o=-12:[('br',1,.05,o,a),('fl',.5,-.3,o+12 if b else o,a)]
+    return CLA('musica2',138,8,[([],'D|D|A7|A7',OP,'galop',1),(f('can_s1',0),s,OP,'galop'),(f('can_s2',0),s2,OP,'galop',1),(f('can_t',0,-24),t,OP,'galop'),(f('can_t',0,-24)+[('ma',.6,.4,-12,'can_t')],t,OP,'galop2'),(f('can_f',0),'D|D|D|D|D|D|D|D7',OP,'galop2',1),
+    ([('le',.9,.05,-12,'can_u'),('or',.5,-.3,-24,'can_u')],u,OP,'galop2'),([('br',1,.05,-12,'can_u'),('ma',.7,.4,0,'can_u'),('le',.5,-.3,-12,'can_u')],u,'1.b.5.b.','galop2',1),([('br',1,.05,-5-12,'can_u'),('le',.7,-.2,-5-12,'can_u'),('fl',.4,.3,-5,'can_u')],v,'1.b.5.b.','galop2',1),(f('can_t',0,-24),t,'1.b.5.b.','galop2',1),(f('can_f',0),'D|D|D|D|D|D|D|D','1.b.1.b.','galop2')],gan=(1,.95,1.45))
+@m('musica3')
+def _():
+    a='Am|Am|Am|Am|Em|Em|Em B7|Em';b='C|G|C|G|Am|E|Am|E';c='Am|Am|Am|F|E|Am Dm|Am E|Am';r='A|A|D|E|A|A|D E|A';m='F#m|C#7|F#m|C#7|F#m|A E|G#7|C#7'
+    A=lambda i,g=1:[(i,g,.05,-12,'tur_a')];R=lambda n,o=0:[('br',1,.05,-12,n),('le',.6,-.3,-24,n)]+([('fl',.4,.35,0,n)] if o else [])
+    return CLA('musica3',122,8,[([('pl',1,.05,0,'tur_i')],'Am|Am','1.p.p.p.','suave'),(A('pl',1.2),a,'1.p.p.p.','suave'),([('le',.9,.05,-12,'tur_a2'),('ma',.6,.35,0,'tur_a2')],a,'1.p.p.p.','marcha'),([('or',1,-.1,-12,'tur_b'),('ma',.5,.35,0,'tur_b')],b,OP,'marcha'),([('le',.9,.05,-12,'tur_c')],c,'1.p.p.p.','marcha'),([('fl',.9,-.1,0,'tur_b'),('ma',.6,.35,0,'tur_b')],b,OP,'marcha'),([('le',.9,.05,-12,'tur_c2'),('ma',.6,.35,0,'tur_c2')],c,'1.p.p.p.','marcha',1),
+    (R('tur_r'),r,'1.b.5.b.','marcha2'),(R('tur_r2',1),r,'1.b.5.b.','marcha2',1),([('pl',1.2,.05,0,'tur_m')],m,'1.p.p.p.','suave'),([('pl',1,.05,0,'tur_m2'),('ma',.7,-.3,-12,'tur_m2')],m,'1.p.p.p.','marcha',1),(R('tur_r'),r,'1.b.5.b.','marcha2'),(R('tur_r3',1),r,'1.b.5.b.','marcha2',1),([],'A','1.b.1...','')])
+@m('musica4')
+def _():
+    a='D|D|D|Gm A7|Em D|Em D|Gm E7|A7';b='D|D|D|Gm A7|Em D|E#o F#m|Bm A7|F#m A7';e='D|D|D|Gm A7|Em D|Em D|Gm A7|D';m='F#m|F#m|F#m|F#m';L=lambda o:[('fl',1,.05,o,'%s'),('ma',.55,-.35,o,'%s')]
+    f=lambda n,o=-12:[(i,g,p,t,n) for i,g,p,t,_ in L(o)]
+    M=lambda n,o:[('br',1,.05,o,n),('or',.5,-.3,o,n)]
+    return CLA('musica4',88,8,[([],'D|D',MD,'suave'),(f('mir_a'),a,MD,'suave'),(f('mir_b'),b,MD,'suave'),([('br',.9,-.1,0,'mir_h'),('ma',.4,.35,-12,'mir_h2')],'A7',"1...p...",'suave2'),(f('mir_a'),a,MD,'suave2'),(f('mir_f'),e,MD,'suave2',1),(M('mir_m',0),m,'1..b1..b','marcha'),(M('mir_m2',0),m,'1..b1..b','marcha'),(M('mir_m',0)+[('le',.5,.3,-12,'mir_m')],m,'1..b1..b','marcha2'),(M('mir_m2',0)+[('fl',.4,.3,12,'mir_m2')],m,'1..b1..b','marcha2',1),(f('mir_a')+[('pl',.5,.35,-12,'mir_a')],a,MD,'suave2'),(f('mir_f')+[('pl',.5,.35,-12,'mir_f')],e,MD,'suave2')])
+@m('musica5')
+def _():
+    a='F#m|F#m|F#m|F#m';p='1.5.1.5.1.5.1.5.';b='F#m Bm F#7 F#m|Bm Em Bm F#7|Bm Bm E7 E7|A|F#m F#m F#7 F#7|Bm Em Bm F#7|Bm Bm E7 E7|A C#7';c=b.rsplit('|',1)[0]+'|F#m C#7';w='1.p.1.p.1.p.1.p.'
+    return CLA('musica5',104,16,[([],'F#m',p,'cisne'),([('pl',1.1,.05,0,'cis_a'),('ma',.7,-.3,0,'cis_a2')],a,p,'cisne'),([('fl',.7,.05,0,'cis_a'),('ma',.8,.3,0,'cis_a'),('fl',.5,-.3,0,'cis_a2')],a,p,'cisne2'),([('le',.9,.05,0,'cis_b')],b,w,'cisne'),([('le',.8,.05,0,'cis_c'),('ma',.7,.35,0,'cis_c')],c,w,'cisne2',1),([('or',1,.05,0,'cis_a'),('or',.7,-.3,0,'cis_a2')],a,p,'cisne2'),([('br',.8,.05,0,'cis_a'),('br',.5,-.3,0,'cis_a2'),('ma',.6,.35,12,'cis_a')],a,p,'cisne2',1),([('ma',1,.05,0,'cis_f')],'F#m','1.5.1.5.1.......','')])
+@m('musica6')
+def _():
+    c='A|A|A|A|A|A|E7|E7|A|A7|D|Bm|E7|E7|A|A';w='1.p.5.p.';b='1.b.5.b.';V=lambda *l:[(i,g,p,o,n) for i,g,p,o,n in l]
+    return CLA('musica6',112,8,[(V(('pl',1.6,0,0,'mon_i')),'A',w,'galop'),(V(('pl',2,.05,0,'mon_a')),c,w,'galop'),(V(('le',1,.05,0,'mon_a'),('pl',1,-.35,0,'mon_a')),c,w,'galop2',1),(V(('br',1,.05,0,'mon_a'),('or',.6,-.3,0,'mon_a')),c,b,'ska'),(V(('br',1,.05,0,'mon_f'),('le',.6,-.3,-12,'mon_f'),('ma',.7,.35,12,'mon_f')),c,b,'galop2',1),([],'A','1.b.1...','')])
+@m('musica7')
+def _():
+    c='F|F|C7|F|F|F|C7|F';d='Am Gm|Dm|Gm|Dm Am|Am Gm|Dm|C7|Dm';s='1.o.5.o.';b='1.b.5.b.';G='G|G|D7|G|G|G|D7|G'
+    return CLA('musica7',104,8,[([],'F|C7',s,'ska',1),([('or',1.2,.05,0,'pue_a')],c,s,'ska'),([('br',1,.05,0,'pue_a'),('ma',.6,.35,12,'pue_a')],c,b,'ska',1),([('fl',.9,.05,0,'pue_a'),('pl',.6,-.35,-12,'pue_a')],d,'1.p.5.p.','cumbia'),([('le',.9,.05,0,'pue_a'),('fl',.5,.3,0,'pue_a')],d,'1.p.5.p.','cumbia',1),([('br',1,.05,2,'pue_a'),('or',.6,-.3,2,'pue_a')],G,b,'ska'),([('br',1,.05,2,'pue_a'),('le',.6,-.3,-10,'pue_a'),('ma',.7,.35,14,'pue_a')],G,b,'galop2',1),([],'G','1.b.1...','')])
+@m('musica8')
+def _():
+    a='Bbm Gb Bbm Gb';w='O...O...O...O...';d='O..o..o.O..o..o.';A=lambda *l:[(i,g,p,o,n) for i,g,p,o,n in l];t='Db|Ab7|Ab7|Db|Db Bb7|Ebm Ebm Gb Gb|Eo Ab7|Ab7 Db'
+    return CLA('musica8',76,16,[(A(('br',1,.05,0,'mar_a')),a,w,''),(A(('br',1,.05,0,'mar_b'),('or',.6,-.3,-12,'mar_b')),a,d,'dub'),(A(('fl',1,.05,-12,'mar_t'),('ma',.5,.35,0,'mar_t')),t,'1.p.p.p.1.p.p.p.','dub'),(A(('le',.8,.05,0,'mar_a'),('or',.8,-.3,0,'mar_a')),a,d,'dub',1),(A(('br',1,.05,0,'mar_b'),('br',.5,-.3,-12,'mar_b')),a,'1..b..b.1..b..b.','dub')],gan=(1.05,1.7,.9))
+@m('musica9')
+def _():
+    a='Bb|Bb|Bb F7|Bb|Bb|Eb Bb|Bb F7|F7|Bb|Bb|Bb F7|Bb|Bb|Bb Gm|Cm7 F7|Bb';g='Gm|Gm|Gm D7|Gm|Gm|Eb Bb|Bb F7|F7|Bb|Bb|Bb F7|Bb|Bb|Bb Gm|Cm7 F7|Bb'
+    return CLA('musica9',96,8,[([],'Bb|F7',OP,'cumbia',1),([('or',1.2,.05,0,'bod_a')],a,OP,'cumbia'),([('br',1,.05,0,'bod_a'),('ma',.6,.35,12,'bod_a')],g,'1.b.5.b.','cumbia',1),([('le',.8,.05,0,'bod_a'),('br',.7,-.3,0,'bod_a'),('fl',.5,.35,12,'bod_a')],a,'1.b.5.b.','galop2',1),([],'Bb','1.b.1...','')])
+@m('musica10')
+def _():
+    a='Bb Eb|F7 Bb|Eb Bb|C7 F7|Bb Eb|F7 Bb|Eb Bb|F7 Bb';t='F|F|Bb|D7 C7|C7|F|C7|F';w='1.p.5.p.'
+    T=[([('pl',1,.05,0,'obe_a'),('fl',.7,-.2,0,'obe_a')],a,w,'suave'),([('ma',1,.05,0,'obe_b'),('fl',.6,-.25,0,'obe_b')],a,w,'suave2',1)]
+    return CLA('musica10',112,8,[([],'Bb|F7',w,'suave'),*T,([('le',.8,.05,0,'obe_t')],t,w,'suave'),([('fl',.8,.05,12,'obe_t'),('le',.6,-.3,0,'obe_t')],t,'1.o.5.o.','suave2',1),([('br',.9,.05,0,'obe_a'),('ma',.7,.35,0,'obe_a')],a,'1.b.5.b.','suave2'),([('br',.8,.05,0,'obe_b'),('ma',.9,.35,0,'obe_b')],a,'1.b.5.b.','galop2',1),([],'Bb','1.b.1...','')])
 def MP3(k,y,mus=0):
     y=np.atleast_2d(y);y=y-y.mean(1,keepdims=True);p=np.abs(y).max()
     if mus:g=min(.97/p,10**(-17/20)/np.sqrt((y**2).mean()))
@@ -415,4 +500,4 @@ if __name__=='__main__':
             if q or r[2]>2.5:print('%s %d KB %.2f s %.1f dB %.2f'%(r[0],r[1]//1024,r[2],r[3],r[4]))
     n={}
     for k,_ in S:n[k]=n.get(k,0)+1
-    n.update(menu=2,musica=2,busca=1,espera=1);json.dump(n,open(R+'sonidos.json','w'),separators=(',',':'))
+    n.update(menu=2,musica=11,busca=1,espera=1);json.dump(n,open(R+'sonidos.json','w'),separators=(',',':'))

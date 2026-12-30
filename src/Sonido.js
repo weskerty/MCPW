@@ -1,7 +1,7 @@
 import{PI_L as L}from'./Piel.js';
 const{min,max}=Math,PRE=['reloj','apura','final','cambio','inicio','entra'];
 export class Sonido{
-  constructor(){this.v=+(L.v??.7);this.m=+(L.m??.35);this.b={};this.u={};this.n={};this.l={};}
+  constructor(){this.v=+(L.v??.7);this.m=+(L.m??.35);this.b={};this.u={};this.n={};this.l={};this.j={};}
   async ini(){this.n=await fetch('recursos/sonidos.json').then(r=>r.json());}
   nodo(v){const g=this.c.createGain();g.gain.value=v;g.connect(this.c.destination);return g;}
   abre(){
@@ -17,7 +17,10 @@ export class Sonido{
     const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));if(du){const e=this.c.currentTime+max(.4,du-d);s.loop=b.duration<du;g.gain.setValueAtTime(v,e-.15);g.gain.linearRampToValueAtTime(0,e);s.stop(e);}return s;
   }
   pista(q,k,v){const p=this.l[q];if(p?.k===k)return;p?.a?.pause();p?.g?.disconnect();delete this.l[q];if(!k)return;this.l[q]={k,v};if(this.c)this.pon(q);}
-  pon(q){const p=this.l[q],a=p.a=new Audio(`recursos/sonidos/${p.k}${Math.random()*(this.n[p.k]||1)|0}.mp3`);a.loop=true;p.g=this.c.createGain();p.g.gain.value=p.v;this.c.createMediaElementSource(a).connect(p.g).connect(this.h);a.play().catch(()=>{});}
+  pon(q){
+    const p=this.l[q],k=p.k,n=this.n[k]||1,a=p.a=new Audio(),s=()=>{if(this.l[q]!==p)return;const i=this.j[k];this.j[k]=(i==null?Math.random()*n:(i+1+Math.random()*(n-1))%n)|0;a.src=`recursos/sonidos/${k}${this.j[k]}.mp3`;a.play().catch(()=>{});};
+    a.loop=n<2;a.onended=s;a.onerror=()=>setTimeout(s,3000);p.g=this.c.createGain();p.g.gain.value=p.v;this.c.createMediaElementSource(a).connect(p.g).connect(this.h);s();
+  }
   musica(k){this.pista('m',k,1);}
   ambiente(k){this.pista('a',k,.8);}
   baja(s){if(!this.c)return;const g=this.h.gain,t=this.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(this.m*.25,t,.2);g.setTargetAtTime(this.m,t+s,.6);}
