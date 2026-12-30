@@ -118,7 +118,7 @@ const COSAS=(m,T,rn)=>{
   const S=SOL(m),c=PISOS(m,S),n=2+floor(rn()*(m.w/420));let k=0;
   for(let i=0;i<60&&k<n&&c.length;i++){
     const[x,z]=c[floor(rn()*c.length)],y=z+34,t=T.o[floor(rn()*T.o.length)],H=1+floor(rn()*3),r=rn();if(m.o.some(o=>abs(o[0]-x)<130&&abs(o[1]-y)<190)||[-24,24].some(d=>!S(x+d,y+16)||S(x+d,y-60)))continue;k++;
-    if(r<.2)m.o.push([x,y-28,0,'ball_medium',t,0]);else if(r<.35)m.o.push([x,y-52,0,'cube_large',t,0]);else for(let j=0;j<H;j++)m.o.push([x,y-28-j*53,0,'cube_medium',t,0]);
+    if(r<.2)m.o.push([x,y-28,0,'bola_m',t,0]);else if(r<.35)m.o.push([x,y-52,0,'caja_g',t,0]);else for(let j=0;j<H;j++)m.o.push([x,y-28-j*53,0,'caja_m',t,0]);
   }
 };
 const MEM=new Map();

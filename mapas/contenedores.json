@@ -1,0 +1,18 @@
+{"n": "El puerto", "t": "fabrica", "w": 1900, "h": 1000, "a": 870,
+ "e": [
+  {"suelo":[-30,800,1500,800,1520,1060],"x":"hormigon","m":"stone","solo":1},
+  {"caja":[80,690,240,110],"x":"rojachapa","solo":1},
+  {"caja":[80,580,240,110],"x":"azulchapa","solo":1},
+  {"caja":[360,690,240,110],"x":"verdechapa","solo":1},
+  {"caja":[760,690,240,110],"x":"azulchapa","solo":1},
+  {"caja":[700,580,240,110],"x":"rojachapa","solo":1},
+  {"caja":[800,470,240,110],"x":"verdechapa","solo":1},
+  {"caja":[1180,690,240,110],"x":"rojachapa","solo":1},
+  {"caja":[1100,250,26,550],"x":"chapa","f":1,"solo":1},
+  {"puente":[620,240,1640,240,22],"solo":1},
+  {"caja":[1560,560,240,110],"x":"azulchapa","solo":1},
+  {"isla":[1580,760,260,60],"x":"hormigon","m":"stone","solo":1},
+  {"puente":[330,440,560,440,16],"solo":1}
+ ],
+ "o": [["caja_g","metal",480,638], ["caja_m","metal",1300,662], ["resorte","raro",660,788], ["barril","raro",900,443]]
+}

@@ -1,0 +1,17 @@
+{"n": "El viaducto", "t": "otono", "w": 2000, "h": 1050, "a": 920, "espejo": 1,
+ "e": [
+  {"suelo":[-30,560,230,560,260,640,250,1110]},
+  {"arco":[420,900,190,44],"x":"sillares","m":"stone","g":0},
+  {"arco":[800,900,190,44],"x":"sillares","m":"stone","g":0},
+  {"caja":[225,690,390,24],"x":"sillares","m":"stone","g":0},
+  {"caja":[610,690,390,24],"x":"sillares","m":"stone","g":0},
+  {"isla":[350,850,140,50],"x":"roca","m":"stone"},
+  {"isla":[740,850,120,50],"x":"roca","m":"stone"},
+  {"caja":[470,560,330,16],"x":"rojachapa","m":"stone","g":0},
+  {"caja":[470,576,16,60],"x":"rojachapa","m":"stone","g":0},
+  {"caja":[784,576,16,60],"x":"rojachapa","m":"stone","g":0},
+  {"isla":[880,430,240,60],"solo":1},
+  {"isla":[330,350,180,56]}
+ ],
+ "o": [["caja_m","wood",1000,402], ["caja_m","metal",620,532]]
+}

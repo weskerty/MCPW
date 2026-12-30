@@ -1,4 +1,5 @@
-import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
+import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{MP_DE}from'../src/Mapas.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
+const CON=Object.keys(RE.m).length?RE:{...RE,m:{vieja_a:MP_DE(RE,'plaza'),vieja_b:MP_DE(RE,'oasis')}},SIN={m:{},t:Object.fromEntries(Object.entries(RE.t).filter(([,t])=>t.x)),d:RE.d};
 let T=0,id=0;const CO=[],real=setTimeout.bind(globalThis);
 globalThis.performance={now:()=>T};Date.now=()=>1e12+T;
 globalThis.setTimeout=(f,d=0,...a)=>{CO.push({i:++id,t:T+d,f:()=>f(...a)});return id;};
@@ -10,7 +11,7 @@ globalThis.BroadcastChannel=class{constructor(n){this.n=n;(CH.get(n)||CH.set(n,n
 const L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
 const q=process.argv[2];let PUB=q==='busca';const NU=(n,modo)=>{
   const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},halla(n){if(n&&!P.ha)av.push('hallada '+n);P.ha=n;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},ausente(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
-  const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],jugada:r=>P.ul=r,local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
+  const P=new Partida({V,UI,so:{},mapas:()=>n[0]==='S'?SIN:n[0]==='X'?CON:RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],jugada:r=>P.ul=r,local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
 };
 const JUEGA=P=>{if(!P.miTurno&&!P.libre)return;const S=P.M.S;P.man.m=Math.random()<.02?Math.random()*8|0:P.man.m;if(P.apto&&Math.random()<.02){const l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&S.j[P.mi].am[w]>0);Object.assign(P.man,{w:l[Math.random()*l.length|0],a:-(Math.random()*18000|0),p:40+Math.random()*60|0,x:Math.random()*P.M.M.w|0,y:200});P.dispara();}};
 const CORRE=async(ms,fn)=>{const F=T+ms;while(T<F){T+=16;for(;;){let k=-1;for(let i=0;i<CO.length;i++)if(CO[i].t<=T&&(k<0||CO[i].t<CO[k].t))k=i;if(k<0)break;const c=CO[k];if(c.d)c.t+=c.d;else CO.splice(k,1);c.f();}for(const P of L)if(P.viva&&P.M){JUEGA(P);P.avanza(.016);}fn?.();if(T%64===0)await new Promise(r=>real(r,0));}};
@@ -31,6 +32,14 @@ if(q==='sigue'){
     for(const P of L){P.viva=0;P.sal_();}await CORRE(5000);
   }
   process.exit();
+}
+if(q==='mixta'){
+  const FALLA=t=>{console.log('mixta MAL',t,ERR[0]||'');process.exit(1);},IG=l=>new Set(l.map(P=>P.g+'.'+P.ep+P.M?.S.m)).size===1&&l[0].M,FIN=async()=>{for(const P of L){P.viva=0;P.sal_();}await CORRE(4000);L.length=0;};
+  PUB=true;NU('X1');NU('S1');NU('S2');await CORRE(20000);if(!IG(L))FALLA('no se juntan en la busqueda');
+  const vi=new Set();for(let v=0;v<400&&vi.size<5;v++){await CORRE(4000);for(const P of L)if(P.M){vi.add(P.M.S.m);if(P.raro)FALLA('mapa de una sola web en publica '+P.M.S.m);}}if(vi.size<5)FALLA('pocas partidas');if(new Set(L.map(P=>P.g)).size>1)FALLA('se separaron');if(L.some(P=>P.av.some(a=>/no coinciden|corrigio|alterada|Error/.test(a))))FALLA(L.map(P=>P.av.join()).join(' / '));await FIN();
+  PUB=false;const A=NU('X1');NU('X2');await CORRE(3000);const J=L.find(P=>P.jefe()===P.id);J.pone(5,2);J.pone(1,1);await CORRE(1500);J.empieza();await CORRE(4000);if(!IG(L)||!A.raro)FALLA('las dos con originales no los usan');
+  const S=NU('S1');await CORRE(15000);if(S.M||!/solo tiene la otra web/.test(S.es))FALLA('no explica el mapa ajeno: '+S.es);for(let v=0;v<120&&!S.M;v++)await CORRE(4000);if(!S.M||A.raro||S.M.S.m!==A.M.S.m)FALLA('no entra en la proxima');await CORRE(9000);if(!IG(L))FALLA('quedan separados');
+  if(ERR.length)FALLA('');console.log('mixta bien',(T/1000|0)+'s',[...vi].join(' > '));process.exit();
 }
 if(q==='libre'){
   const N=+process.argv[3]||8;while(L.length<N)NU('ABCDEFGH'[L.length]);await CORRE(6000);const J=L.find(P=>P.jefe()===P.id);J.pone(7,1);J.pone(1,3);J.pone(6,+process.argv[4]||0);await CORRE(1500);J.empieza();await CORRE(5000);let mal='',re=[],es=new Map(),mm=new Map(),fi={},S0=()=>L.filter(P=>P.viva&&P.M);

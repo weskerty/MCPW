@@ -1,0 +1,17 @@
+{"n": "Las ruinas altas", "t": "ruinas", "w": 2200, "h": 1250, "a": 1110, "espejo": 1,
+ "e": [
+  {"suelo":[-30,1010,2230,1010],"r":3,"solo":1},
+  {"caja":[160,960,300,54],"x":"sillares","m":"stone","g":0},
+  {"caja":[200,560,50,400],"x":"sillares","m":"stone","g":0},
+  {"caja":[370,640,50,320],"x":"sillares","m":"stone","g":0},
+  {"caja":[150,520,320,44],"x":"sillares","m":"stone"},
+  {"arco":[1100,1010,300,60],"x":"medieval","m":"stone","solo":1},
+  {"caja":[980,560,240,40],"x":"sillares","m":"stone","solo":1},
+  {"caja":[1080,600,40,114],"x":"sillares","m":"stone","g":0,"solo":1},
+  {"isla":[560,760,200,70]},
+  {"isla":[620,430,190,60]},
+  {"isla":[1000,280,200,60],"solo":1},
+  {"puente":[460,540,640,460,14]}
+ ],
+ "o": [["caja_g","stone",560,958], ["caja_m","stone",300,492], ["bola_m","stone",1100,532]]
+}
