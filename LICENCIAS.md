@@ -11,6 +11,7 @@ El codigo es MIT ([LICENSE](LICENSE)). Todo lo de afuera permite usar, cambiar, 
 | Fondos de `recursos/fondos` | Poly Haven | CC0 | [lista](recursos/fondos/LICENCIA.md) |
 | La Tierra en `luna.webp` y `orbita.webp` | NASA, Blue Marble | Dominio publico | [uso de imagenes](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
 | Las galaxias en `galaxias.webp` | NASA, telescopio Hubble, eXtreme Deep Field | Dominio publico | [uso de imagenes](https://www.nasa.gov/nasa-brand-center/images-and-media/) |
+| Tomas de la pelicula Big Buck Bunny en `emotes/`, recortadas | (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org | CC BY 3.0 | [lista](emotes/LICENCIA.md), [licencia](https://peach.blender.org/about) |
 | Letra Rubik | The Rubik Project Authors | OFL 1.1 | [repo](https://github.com/googlefonts/rubik), [texto](fuentes/Rubik-OFL.txt) |
 | Letra Bungee | The Bungee Project Authors | OFL 1.1 | [repo](https://github.com/djrrb/Bungee), [texto](fuentes/Bungee-OFL.txt) |
 | Letra Rubik Spray Paint | The Rubik Filtered Project Authors | OFL 1.1 | [repo](https://github.com/NaN-xyz/Rubik-Filtered), [texto](fuentes/RubikSprayPaint-OFL.txt) |

@@ -14,8 +14,11 @@ export class Sonido{
   async toca(k,v=1,pan=0,of,du){
     const n=this.n[k];if(!n||!this.c||!this.v||document.hidden)return;const t=performance.now();if(t-(this.u[k]||0)<45)return;this.u[k]=t;
     const b=await this.buf(k+(Math.random()*n|0)),d=(performance.now()-t)/1000;if(!b||of==null&&d>(du==null?.9:3))return;
-    const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));if(du){const e=this.c.currentTime+max(.4,du-d);s.loop=b.duration<du;g.gain.setValueAtTime(v,e-.15);g.gain.linearRampToValueAtTime(0,e);s.stop(e);}return s;
+    const[s,g]=this.cable(b,v,pan);if(of==null)s.playbackRate.value=.95+Math.random()*.1;s.start(0,min(b.duration,max(0,of==null?0:of+d)));if(du){const e=this.c.currentTime+max(.4,du-d);s.loop=b.duration<du;g.gain.setValueAtTime(v,e-.15);g.gain.linearRampToValueAtTime(0,e);s.stop(e);}return s;
   }
+  cable(b,v,pan){const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);return[s,g];}
+  lee(b){return this.c?b.arrayBuffer().then(a=>this.c.decodeAudioData(a)).catch(()=>null):null;}
+  suena(b,v,pan){if(!b||!this.c||!this.v)return;const[s]=this.cable(b,v,pan);s.start();return s;}
   chorro(v){
     const c=this.c;if(!c||!this.v)return;
     if(!this.x){const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource(),f=c.createBiquadFilter();for(let i=0,u=0;i<n;i++){u=u*.94+(Math.random()*2-1)*.3;d[i]=u*(1+.35*Math.sin(i/c.sampleRate*2*Math.PI*31));}s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=900;this.x=this.nodo(0);this.x.disconnect();s.connect(f).connect(this.x).connect(this.g);s.start();}

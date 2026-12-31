@@ -43,12 +43,15 @@ class Ave{
     x.scale.set(.5);x.anchor.set(.5,1);x.y=-78;const w=x.width/2+9,h=x.height+10;
     c.addChild(new GF().roundRect(-w,-78-h+5,w*2,h,9).fill(0xffffff).poly([-6,-73,6,-73,0,-65]).fill(0xffffff),x);this.m.addChild(c);c.fin=this.V.t+3+t.length*.06;c.al=h-5;
   }
-  emote(k){this.ek=k;this.et=this.V.t;}
-  tope(v){return max(v?68:40,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
+  emote(k){if(this.me?.vivo())return;this.ek=k;this.et=this.V.t;}
+  meme(m){this.sin();this.ek=null;this.me=m;this.ms=new SP(TE.from(m.c,true));this.ms.anchor.set(.5,1);this.ms.y=-52;this.m.addChild(this.ms);}
+  sin(){if(!this.me)return;this.me.fin();this.me=null;this.ms.destroy({texture:true,textureSource:true});this.ms=null;}
+  tope(v){return max(v?68:40,this.ms?56+this.ms.height:0,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
   ver(j,x,y,an){
     const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='libre'?1:T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<=T.h:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
     const h=V.hen.has(j.id);this.ga.visible=h;if(h&&!LA.pj.pon(this.ga.s,'ausente',floor(t*24)%28)){this.ga.x_.visible=true;this.ga.x_.y=-28+sin(t*3)*3;}
+    if(this.me){const m=this.me;if(!m.vivo())this.sin();else{const s=m.t;if(m.pinta())this.ms.texture.source.update();this.ms.scale.set(min(150,max(86,104/V.cam.z))/256*min(1,s*7)*min(1,max(.05,(4.2-s)*7)));this.ms.rotation=sin(s*5)*.03;}}
     if(this.ek!=null){const s=t-this.et,x=this.em.x_;if(s>3)this.ek=null;else if(x.visible=!LA.fx.pon(this.em.s,'e'+this.ek,min(59,s*24|0))){x.text=PI_.em[this.ek];x.y=-28-min(1,s*4)*8;x.rotation=sin(s*7)*.14;x.scale.set(.5*min(1,s*6)*(1+sin(s*9)*.05));}this.em.visible=this.ek!=null;}
     this.vo.visible=vi&&V.habla(j.id);
     this.m.visible=!j.out;this.m.position.set(x,y);if(!vi&&!this.un){this.c.visible=false;this.ba.visible=this.tx.visible=this.fl.visible=false;return;}
@@ -81,7 +84,7 @@ class Ave{
     }
     for(;u<this.h.length;u++)this.h[u].c.visible=false;
   }
-  fin(){this.c.destroy({children:true});this.m.destroy({children:true});}
+  fin(){this.sin();this.c.destroy({children:true});this.m.destroy({children:true});}
 }
 export class Vista{
   constructor(){this.t=0;this.hen=new Set();this.habla=()=>false;this.cam={x:0,y:0,z:1,u:1,ox:0,oy:0,suelta:0};this.sa=0;this.ps=[];this.so=()=>{};this.arma=()=>'nuke';this.aim=()=>0;this.puesto=()=>1;this.yo=-1;this.real=VS_OP.real;this.baja=VS_OP.baja;}

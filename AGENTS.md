@@ -39,9 +39,11 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Agua.js` | Agua, lava y brea con WebGL |
 | `src/Guarda.js` | Recarga si el navegador mezclo archivos de dos versiones |
 | `src/Ruleta.js` | La animacion que muestra el mapa y el modo sorteados |
+| `src/Emote.js` | Emotes con video: baja, muestra y hace sonar los de `emotes/` |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
 | `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
+| `emotes/` | Videos cortos con sonido para los emotes. No es motor: cada juego puede tener los suyos |
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
 | `recursos/temas.json` | Los temas: texturas, cielo, fondo, liquido, clima |
 | `recursos/texturas/` | Texturas CC0 de Poly Haven |
@@ -73,6 +75,17 @@ Al publicar, `node tools/motor.mjs web` compara contra el otro repo en GitHub (s
 - El motor no nombra a ningun juego ni trae textos de armas: eso va en `Piel.js`.
 - El otro juego tiene mapas que este no. Nunca salen en publica. En una sala privada salen solo si todos los tienen; si alguien sin ellos entra a mitad, se le explica y juega la proxima.
 - `node tools/salas.mjs mixta` prueba todo esto con jugadores de las dos webs.
+
+## Emotes con video
+
+Para sumar uno alcanza con subir el archivo a `emotes/` con el nombre del emote y un numero: `risa3.mp4`. La lista se arma sola al publicar. Nombres, en el orden de los botones: `risa`, `enojo`, `llanto`, `mareo`, `verguenza`, `bien`, `golpe`, `alivio`, `susto`, `ojos`, `burla`, `malvado`, `sueno`, `fiesta`, `estrella`, `duda` (`EO_N` en `src/Emote.js`). Si falta el video de un emote, sale el de siempre.
+
+- Formato: MP4 con H.264 y AAC, cuadrado, de 2 a 4 segundos. Se corta a los 4,2 s, lo que no es cuadrado se recorta al medio, y de mas de 4 MB no entra. Para convertir: `ffmpeg -i original -t 4 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=320:320,fps=24" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 26 -af loudnorm=I=-15:TP=-1.5 -c:a aac -ac 1 -b:a 72k -movflags +faststart emotes/risa3.mp4`
+- Solo videos propios o con licencia que permita repartirlos. Autor, licencia y enlace van en `emotes/LICENCIA.md`.
+- Si hay varios, sale uno al azar: quien lo manda sortea un numero que viaja con el emote (`n` en el mensaje `m`) y todos muestran el mismo si las dos webs tienen los mismos archivos.
+- Se baja recien cuando alguien lo usa. Si tarda mas de 3 segundos queda el emote comun.
+- Cada jugador puede mandar un video cada 6 segundos, y hay hasta 4 a la vez (2 con graficos livianos); lo que pasa de ahi sale como emote comun. Silenciar a un jugador tambien calla los suyos.
+- El video va siempre mudo y el sonido sale por `Sonido.suena`, porque los telefonos solo dejan sonar lo que pasa por ese canal.
 
 ## Lo mas importante: que de igual en todos los equipos
 
