@@ -10,10 +10,10 @@ try{
   const p=V.pg.get(0),F=async(t,f)=>{
     p.ek=null;p.em.visible=false;if(p.gl)p.gl.fin=0;f();for(let i=0;i<12;i++)V.cuadro(.08,1);V.A.render();
     const c=document.createElement('canvas'),g=p.m.getGlobalPosition(),k=V.A.canvas.width/V.A.screen.width,z=p.m.worldTransform.a,w=170;c.width=w;c.height=210;c.getContext('2d').drawImage(V.A.canvas,(g.x-w/2/1.4*z)*k,(g.y-175/1.4*z)*k,w/1.4*z*k,210/1.4*z*k,0,0,w,210);
-    const a=V.cr.getBounds(),b=[p.em,p.ga,p.gl,p.tx,p.vo].filter(x=>x?.visible).map(x=>x.getBounds()),s=b.some(b=>Math.min(a.maxX,b.maxX)-Math.max(a.minX,b.minX)>1&&Math.min(a.maxY,b.maxY)-Math.max(a.minY,b.minY)>1);n++;if(s)mal++;
+    const a=V.cr.getBounds(),b=[p.em,p.ms,p.ga,p.gl,p.tx,p.vo].filter(x=>x?.visible).map(x=>x.getBounds()),s=b.some(b=>Math.min(a.maxX,b.maxX)-Math.max(a.minX,b.minX)>1&&Math.min(a.maxY,b.maxY)-Math.max(a.minY,b.minY)>1);n++;if(s)mal++;
     const e=document.createElement('figure');e.className=s?'m':'';e.append(c,t+(s?' TAPA':' bien'));document.querySelector('#G').append(e);await P(20);
   };
-  await F('sola',()=>{});for(let i=0;i<PIEL.em.length;i++)await F('emote '+i,()=>p.emote(i));await F('chat',()=>p.dice('Hola, que tal el tiro ese'));await F('chat largo',()=>p.dice('Este es un mensaje bastante largo para ver que la corona quede arriba del globo de texto y no lo tape nunca'));
+  await F('sola',()=>{});if(!PIEL.vi)for(let i=0;i<PIEL.em.length;i++)await F('emote '+i,()=>p.emote(i));await F('video',()=>{const c=document.createElement('canvas');c.width=256;c.height=278;const g=c.getContext('2d');g.fillStyle='#f66';g.fillRect(0,0,256,256);p.meme({c,t:1,vivo:()=>true,pinta:()=>false,fin(){}});});p.sin();await F('chat',()=>p.dice('Hola, que tal el tiro ese'));await F('chat largo',()=>p.dice('Este es un mensaje bastante largo para ver que la corona quede arriba del globo de texto y no lo tape nunca'));
   E.textContent='Listo '+n+' casos, '+mal+' tapados';
 }catch(e){E.textContent='Error '+(e.stack||e);}
 </script></html>

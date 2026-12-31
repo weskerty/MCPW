@@ -4,7 +4,7 @@ id:'pp',n:'Pinguinos Pandilleros',h:['Pinguinos','Pandilleros'],url:'https://git
 cr:'Juego libre y gratis. El pinguino es una foto CC0 de Margaret Bonner. ',
 ca:7,su:[],mu:'hielo',f1:'Rubik',f2:'Bungee',au:'💤',ro:[2,1,24,0],cara:[25,63,1.36],
 col:[0x19c2d8,0xff3d81,0x3ecf6a,0xffd400,0x9b6bff,0xff7a1f,0xf4efe2,0xc8683a],
-em:['😂','😠','😭','😵‍💫','🤦','👍','🤕','😮‍💨','😱','🙄','😜','😈','🥱','🥳','🤩','🤨'],
+vi:'Videos: Big Buck Bunny, (c) 2008 Blender Foundation, CC BY 3.0, y animales propios.',
 armas:{
 nuke:['Lanzacohetes casero'],
 puno:['Guantazo'],

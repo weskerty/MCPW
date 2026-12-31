@@ -7,6 +7,7 @@ import{RD1,RD_C,RD_PU}from'../lib/Red.js';
 import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
 import{PU_CADA}from'../lib/Pulso.js';
+import{EO_N,EO_VA}from'./Emote.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='duelo1';
 export const PA_VR='dev';
 export const PA_COD=RD_C,PA_PU=RD_PU;
@@ -139,7 +140,7 @@ export class Partida{
     }
     else if(d.k==='h'){if(d.e===this.ep&&this.g&&RV_I(0,1e7)(d.t)&&RV_I(0,4294967295)(d.h))this.anota(p,d.t,d.h);}
     else if(d.k==='r'){const t=performance.now();if(!s||t-(s.r_||-1e9)<1500)return;s.r_=t;if(this.g&&d.e===this.ep)p===this.quien()?this.envia():this.envia(p,0);}
-    else if(d.k==='c'||d.k==='m'){if(!s||this.mu.has(p))return;const t=performance.now();if(t-s.l<350)return;s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else if(RV_I(0,99)(d.x))this.UI.gesto(p,d.x,RV_I(0,999)(d.n)?d.n:0);}
+    else if(d.k==='c'||d.k==='m'){if(!s||this.mu.has(p))return;const t=performance.now();if(t-s.l<350)return;s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else{const k=EO_VA(d.g)?d.g:EO_N[RV_I(0,15)(d.x)?d.x:-1];if(k)this.UI.gesto(p,k,RV_I(0,999)(d.n)?d.n:0);}}
     else if(d.k==='g'&&s)this.UI.ausente(p,!!d.x);
   }
   mete(p){
@@ -205,7 +206,7 @@ export class Partida{
   sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.mu.clear();this.g=0;this.id='yo';this.pen=[];this.cu=this.cn=0;this.so=null;}
   calla(p){for(const s of[this.mu,this.vz?.MU])if(s)s.has(p)?s.delete(p):s.add(p);}
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
-  gesto(x){const n=Math.random()*1000|0;this.red?.todos({k:'m',x,n});this.UI.gesto(this.id,x,n);}
+  gesto(g){const n=Math.random()*1000|0;this.red?.todos({k:'m',x:EO_N.indexOf(g),g,n});this.UI.gesto(this.id,g,n);}
   menu(x){this.red?.todos({k:'g',x:x?1:0});this.UI.ausente(this.id,x);}
   dispara(w=this.man.w){const m=this.man;if(!this.apto||this.libre&&this.M.S.j[this.mi].cd>0)return false;const no=this.M.puede(this.mi,w,m.a,m.p,m.x,m.y);if(no)return no;this.ev.push(['f',w,m.a,m.p,m.x|0,m.y|0]);return'';}
 }

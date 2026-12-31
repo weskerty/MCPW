@@ -3,7 +3,7 @@ import{PI as PIEL,PI_L as L}from'./Piel.js';
 import{VS_OP,Vista,VS_CARGA,VS_R,VS_PINTA,VS_EMOTE,VS_CSS,VS_RK,VS_LR}from'./Vista.js';
 import{Partida,PA_COD,PA_PU,PA_VR}from'./Partida.js';
 import{Sonido}from'./Sonido.js';
-import{Emotes}from'./Emote.js';
+import{Emotes,EO_N,EO_T}from'./Emote.js';
 import{Mando}from'./Mando.js';
 import{Ruleta}from'./Ruleta.js';
 import{MP_MIO,MP_VALE}from'./Mapas.js';
@@ -15,7 +15,7 @@ const EM=PIEL.em,IC=w=>'recursos/iconos/'+w+'.webp';
 const NM={head:'Cabeza',chest:'Cuerpo',feet:'Pies',cara:'Cara'};
 Object.assign(VS_OP,{real:L.fo!=='d',baja:L.q==='b'});
 const BAJO=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=2;
-if(!L.q)VS_OP.baja=BAJO;const so=new Sonido(),EO=new Emotes(so),V=new Vista(),UR=new URLSearchParams(location.search),TO=matchMedia('(pointer:coarse)').matches||UR.has('tactil');
+if(!L.q)VS_OP.baja=BAJO;const so=new Sonido(),EO=PIEL.vi&&new Emotes(so),V=new Vista(),UR=new URLSearchParams(location.search),TO=matchMedia('(pointer:coarse)').matches||UR.has('tactil');
 let RP_=PIEL.ro||[-1,-1,-1,-1];try{RP_=RP_.map((x,i)=>(JSON.parse(L.r)||[])[i]??x);}catch(e){}
 if(!L.n)L.n='Pico'+(100+Math.random()*900|0);
 const nombre=()=>UR.get('nombre')?.replace(/[<>]/g,'').slice(0,14)||L.n.slice(0,14),ropa=()=>RP_,azar=()=>VS_RK.map((k,i)=>Math.random()<(i===3?.6:.25)?-1:Math.random()*VS_R.ropa[k].length|0);
@@ -54,7 +54,7 @@ const UI={
   salir(){SALIR();},
   async vieja(){const n=[...PA.ot.values()].pop();await SW.r?.update().catch(()=>{});setTimeout(()=>{const y=PG.nv||SW.r?.installing||SW.r?.waiting;if(!y&&PA.ln)return PA.muda('La sala usa otra version');AVISA(y?'Tenes una version anterior: toca actualizar para jugar con '+n:n+' tiene otra version del juego: tiene que actualizar');if(PG.ab==='busca'&&PG.bb){PG.bb.k='';SALA();}},800);},
   dijo(p,n,x){if(!x.trim())return;const i=PA.M?PA.M.S.j.findIndex(j=>j.id===p):-1,b=EL('b',{textContent:n+': ',css:'--c:'+(VS_CSS[V.col(i)]||'#fff')}),e=EL('p',{},b,x);Q('#CH').append(e);while(Q('#CH').children.length>30)Q('#CH').firstChild.remove();VERCHAT();setTimeout(()=>{e.vi=1;VERCHAT();},9000);V.pg?.get(i)?.dice(x);if(p!==PA.id)so.toca('pinguino',.5);},
-  async gesto(p,k,n=0){if(!EM[k])return;const M=PA.M,i=M?M.S.j.findIndex(j=>j.id===p):-1,a=V.pg?.get(i),d=a?(a.m.x-V.cam.x)*V.cam.z*2/innerWidth:0;a?.emote(k);const m=await EO.pide(p,k,n,{max:V.baja?2:4,co:VS_CSS[V.col(max(0,i))],v:max(.15,min(1,1.3-Math.abs(d)/4)),pan:d*.6});if(!m)return so.toca('e_'+k+'_',.8);if(p===PA.id)PG.me=m;if(PA.M!==M||a&&V.pg.get(i)!==a)m.fin();else a?.meme(m);},
+  async gesto(p,k,n=0){const M=PA.M,i=M?M.S.j.findIndex(j=>j.id===p):-1,a=V.pg?.get(i),d=a?(a.m.x-V.cam.x)*V.cam.z*2/innerWidth:0;q=EO_N.indexOf(k);if(!EO){if(!EM[q])return a?.dice(EO_T(k));a?.emote(q);return so.toca('e_'+q+'_',.8);}const m=await EO.pide(p,k,n,{max:V.baja?2:4,co:VS_CSS[V.col(max(0,i))],v:max(.15,min(1,1.3-Math.abs(d)/4)),pan:d*.6});if(!m)return a?.dice(EO_T(k));if(p===PA.id)PG.me=m;if(PA.M!==M||a&&V.pg.get(i)!==a)m.fin();else a?.meme(m);},
   ausente(p,x){x?V.hen.add(p):V.hen.delete(p);},
   ev(e){
     const M=PA.M,S=M.S,[k,a,b]=e,F=S.tu.f==='final'&&!S.tu.em&&k!=='final';
@@ -109,7 +109,7 @@ const ANIMA=(c,z,o={})=>setTimeout(()=>PINTOR(c,z,(g,t)=>{const ks=['quieto','qu
 const BT=(t,c,f)=>EL('button',{c:'bt '+c,textContent:t,onclick:()=>{so.abre();so.toca('click',.6);f();}});
 const CIERRA=()=>{if(PG.ab==='juego')PA.menu(false);document.body.classList.remove('lo');PG.vu='';PG.bb=null;PG.ab='';Q('#P').hidden=true;Q('#P').className='';GO(Q('#P'));};
 const PANEL=(t,...h)=>EL('div',{c:'pa'},EL('button',{c:'x',textContent:'✕',onclick:()=>{so.toca('click',.6);PG.vu?ABRE(PG.vu):CIERRA();}}),EL('h2',{textContent:t}),...h);
-const EMOTES=f=>EL('div',{c:'gd e'},...EM.map((n,k)=>EL('button',{title:n,onclick:()=>f(k)},PIEL.ga?EL('img',{src:'recursos/emotes/'+k+'.webp',alt:n}):n)));
+const EMOTES=(f,c='')=>{const d=EL('div',{c:'gd e'+(EO?' vi':'')+c}),B=(k,n,u)=>EL('button',{title:n,onclick:()=>f(k)},EL('img',{src:u,alt:'',loading:'lazy',onerror(){this.remove();}}),...(EO?[EL('span',{textContent:n})]:[]));if(EO)EO.lista().then(l=>{d.append(...Object.keys(l).map(k=>B(k,EO_T(k),EO.mini(k))));if(!d.firstChild)d.append('No hay videos en la carpeta emotes');});else d.append(...EM.map((n,i)=>B(EO_N[i],n,'recursos/emotes/'+i+'.webp')));return d;};
 const TIEMPOS=()=>{
   const j=PA.jefe()===PA.id,N=(l)=>[l.map((_,i)=>i),i=>l[i]],R=()=>PG.tm.replaceWith(PG.tm=TIEMPOS()),a=RG_LISTA[PA.cf[3]-1];
   const z=PA.cf[7],F=[[7,'Modo',...N(['Por turnos','Todos a la vez'])],...(z?[[8,'Jetpack',...N(['No','Si'])]]:[[0,'Turno',RG_TT,v=>(v||RG_TURNO)+' s']]),[1,'Partida',z?RG_MT.slice(1):RG_MT,v=>v?v+' min':'Rondas'],[5,'Mapas',[0,1,2,3,4].filter(i=>i!==2||PIEL.ex||PA.cf[5]===2),i=>['Todos','Al azar',PIEL.ex?'Clasicos':'De la otra web','Nuevos','Propios'][i]],[6,'Equipos',...N(['No','Si'])],[2,'Gravedad',...N(GV)],[4,'Agua que sube',...N(['No','Lento','Rapido'])]];
@@ -162,10 +162,10 @@ const PAN={
     return PANEL('Mejores jugadas',EL('p',{textContent:'Quedan tus 10 ultimas, una por partida. Toca una para verla, o Bajar para tener el video.',css:'font-size:14px;text-align:center;margin-bottom:8px'}),b);
   },
   una(){return PANEL('Una sola arma',EL('div',{c:'gd'},...RG_UNA.map(w=>EL('button',{c:PA.cf[3]===RG_LISTA.indexOf(w)+1?'s':'',title:AR[w].n,onclick:()=>{so.toca('saca',.7);PA.pone(3,RG_LISTA.indexOf(w)+1);ABRE(PG.vu);}},EL('img',{src:IC(w),alt:AR[w].n,loading:'lazy'})))),BT('Armas al azar','a',()=>{PA.pone(3,0);ABRE(PG.vu);}));},
-  emotes(){return PANEL('Emotes',EMOTES(k=>{PA.gesto(k);CIERRA();}),EL('p',{textContent:'Videos: Big Buck Bunny, (c) 2008 Blender Foundation, CC BY 3.0, y animales propios.',css:'font-size:11px;text-align:center;opacity:.75;margin:10px 0 0'}));},
+  emotes(){return PANEL('Emotes',EMOTES(k=>{PA.gesto(k);CIERRA();}),...(EO?[EL('p',{textContent:PIEL.vi,css:'font-size:11px;text-align:center;opacity:.75;margin:10px 0 0'})]:[]));},
   juego(){
     PA.menu(true);const c=EL('canvas',{c:'mp',css:'width:280px'});ANIMA(c,1.55,{h:1});
-    return PANEL('Menu',c,EMOTES(k=>{PG.em=k;PG.et=performance.now();PA.gesto(k);}),...(PIEL.ga?[EL('img',{c:'ga',css:'margin:12px 0 2px',src:PIEL.ga,alt:''})]:[]),BT('Seguir jugando','v',CIERRA),...MUDOS(),
+    return PANEL('Menu',c,EMOTES(k=>{if(!EO){PG.em=EO_N.indexOf(k);PG.et=performance.now();}PA.gesto(k);},EO?' gr':''),...(PIEL.ga?[EL('img',{c:'ga',css:'margin:12px 0 2px',src:PIEL.ga,alt:''})]:[]),BT('Seguir jugando','v',CIERRA),...MUDOS(),
       EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','juego')),BT('Opciones','',()=>ABRE('opc','juego'))),...(PG.cod&&!PG.pub?[EL('h3',{textContent:'La proxima partida'}),PG.tm=TIEMPOS()]:[]),...(PG.cod?[BT('Invitar a la sala '+PG.cod,'a',INVITA)]:[]),...(JUG().length?[BT('Mejores jugadas','a',()=>ABRE('jugadas','juego'))]:[]),...(PG.ed?[BT('Volver al editor','a',()=>EDITA(PG.ed))]:PA.M?.S.m.startsWith('mio-')&&!MIOS().some(x=>MP_MIO(x[1])===PA.M.S.m)?[BT('Guardar este mapa','a',()=>{const d=MP_VALE(VS_R.mapas,JSON.parse(PA.M.S.m.slice(4)));MGUARDA('',d);AVISA('Mapa guardado: '+d.n);CIERRA();})]:[]),BT('Salir de la partida','r',SALIR));
   },
   ropa(){
@@ -218,7 +218,7 @@ const APUNTA=()=>{
 };
 const FUEGO=()=>{const r=PA.dispara();if(r)AVISA('No se puede: '+r);};
 const NAVEGA=(dx,dy)=>{
-  const l=[...Q('#P').querySelectorAll('button,input,a')].filter(e=>!e.disabled&&e.offsetParent),C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2,r.height/2];};
+  const l=[...Q('#P').querySelectorAll('button,input,a')].filter(e=>{if(e.disabled||!e.offsetParent)return false;const g=e.closest('.gr');if(!g||g.contains(document.activeElement))return true;const a=g.getBoundingClientRect(),b=e.getBoundingClientRect();return b.bottom>a.top+9&&b.top<a.bottom-9;}),C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2,r.height/2];};
   let f=l.includes(document.activeElement)&&document.activeElement;if(!f&&PG.fo&&(dx||dy))f=l.map(e=>{const c=C(e);return[hypot(c[0]-PG.fo[0],c[1]-PG.fo[1]),e];}).sort((a,b)=>a[0]-b[0])[0]?.[1];
   if(f?.type==='range'&&dx){f.value=+f.value+dx*.05;f.dispatchEvent(new Event('input'));return;}
   let o=null,m=1e9;const p=f?C(f):PG.fo;

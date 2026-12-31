@@ -22,9 +22,8 @@ const PZ=(g,p)=>{g.save();g.transform(...p.m.slice(0,6));p.l.pinta(g,p.s,p.c||0)
 export function VS_PINTA(g,an,t,ro,ar){
   const L=PO_PIEZAS(an,t*24%PO_N(an),ro,null,{t}).flatMap(p=>p.t?ar?[{...p,l:LA.ar,s:'m_'+ar,c:LA.ar.s['m_'+ar].l?.aim??0}]:[]:[p]);L.sort((a,b)=>a.z-b.z).forEach(p=>PZ(g,p));
 }
-export function VS_EMOTE(g,k,t,z=1){
-  if(LA.fx.s['e'+k])return LA.fx.pinta(g,'e'+k,min(59,t*24));
-  g.save();g.scale(z,z);g.translate(0,-8-min(1,t*4)*10);g.rotate(sin(t*7)*.14);g.font='26px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(PI_.em[k],0,0);g.restore();
+export function VS_EMOTE(g,k,t){
+  LA.fx.pinta(g,'e'+k,min(59,t*24));
 }
 class Ave{
   constructor(V,i){
@@ -52,7 +51,7 @@ class Ave{
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
     const h=V.hen.has(j.id);this.ga.visible=h;if(h&&!LA.pj.pon(this.ga.s,'ausente',floor(t*24)%28)){this.ga.x_.visible=true;this.ga.x_.y=-28+sin(t*3)*3;}
     if(this.me){const m=this.me;if(!m.vivo())this.sin();else{const s=m.t;if(m.pinta())this.ms.texture.source.update();this.ms.scale.set(min(150,max(86,104/V.cam.z))/256*min(1,s*7)*min(1,max(.05,(4.2-s)*7)));this.ms.rotation=sin(s*5)*.03;}}
-    if(this.ek!=null){const s=t-this.et,x=this.em.x_;if(s>3)this.ek=null;else if(x.visible=!LA.fx.pon(this.em.s,'e'+this.ek,min(59,s*24|0))){x.text=PI_.em[this.ek];x.y=-28-min(1,s*4)*8;x.rotation=sin(s*7)*.14;x.scale.set(.5*min(1,s*6)*(1+sin(s*9)*.05));}this.em.visible=this.ek!=null;}
+    if(this.ek!=null){const s=t-this.et;if(s>3||!LA.fx.pon(this.em.s,'e'+this.ek,min(59,s*24|0)))this.ek=null;this.em.visible=this.ek!=null;}
     this.vo.visible=vi&&V.habla(j.id);
     this.m.visible=!j.out;this.m.position.set(x,y);if(!vi&&!this.un){this.c.visible=false;this.ba.visible=this.tx.visible=this.fl.visible=false;return;}
     this.ba.visible=this.tx.visible=vi;this.c.visible=true;this.c.position.set(x,y);

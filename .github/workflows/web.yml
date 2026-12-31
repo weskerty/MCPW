@@ -25,6 +25,7 @@ jobs:
       - run: node tools/motor.mjs web
         env:
           GH: ${{ github.token }}
+      - run: if [ -d emotes ] && ! command -v ffmpeg; then sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends ffmpeg || true; fi
       - run: node tools/lista.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
