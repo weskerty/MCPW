@@ -125,6 +125,7 @@ Para verlo, servi la carpeta con cualquier servidor estatico (`python3 -m http.s
 - `index.html?mapa=mi_mapa` y Practicar: juega ese mapa contra bots. Tambien vale `?mapa=azar-abc-2`.
 - `tools/galeria.html?m=mi_mapa`: una foto del mapa entero. Con `?todos` muestra todos, con `?azar=12` doce al azar, con `&cerca` de cerca y con `&roto` despues de varias explosiones.
 - `tools/botones.html`: abre los menus a 5 tamanos y avisa si apretar un boton mueve el panel o saca barras; con `?oscuro` simula el modo oscuro. Dentro de un panel, `:active` no debe usar `transform`. La pagina declara `color-scheme: only light` para que Chrome no le cambie los colores.
+- `tools/memes.html`: pasa todos los videos de `emotes/` con 8 pinguinos, dice si alguno no se ve o no suena y cuanto pesa cada cuadro.
 - `tools/corona.html`: dibuja la corona con cada emote y con chat, y avisa si tapa algo. Al agregar algo sobre la cabeza, sumarlo a `Ave.tope`.
 - `tools/mesa.html?n=2&local=1`: dos jugadores en la misma pantalla, sin internet.  Con `&otra=/CARPETA/` el segundo abre la web melliza, si esta en el mismo dominio.
 - `tools/red.html`: dice si la red deja conectar equipos.
