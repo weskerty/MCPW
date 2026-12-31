@@ -162,7 +162,7 @@ const PAN={
     return PANEL('Mejores jugadas',EL('p',{textContent:'Quedan tus 10 ultimas, una por partida. Toca una para verla, o Bajar para tener el video.',css:'font-size:14px;text-align:center;margin-bottom:8px'}),b);
   },
   una(){return PANEL('Una sola arma',EL('div',{c:'gd'},...RG_UNA.map(w=>EL('button',{c:PA.cf[3]===RG_LISTA.indexOf(w)+1?'s':'',title:AR[w].n,onclick:()=>{so.toca('saca',.7);PA.pone(3,RG_LISTA.indexOf(w)+1);ABRE(PG.vu);}},EL('img',{src:IC(w),alt:AR[w].n,loading:'lazy'})))),BT('Armas al azar','a',()=>{PA.pone(3,0);ABRE(PG.vu);}));},
-  emotes(){return PANEL('Emotes',EMOTES(k=>{PA.gesto(k);CIERRA();}),EL('p',{textContent:'Con video de Big Buck Bunny, (c) 2008 Blender Foundation, CC BY 3.0.',css:'font-size:11px;text-align:center;opacity:.75;margin:10px 0 0'}));},
+  emotes(){return PANEL('Emotes',EMOTES(k=>{PA.gesto(k);CIERRA();}),EL('p',{textContent:'Videos: Big Buck Bunny, (c) 2008 Blender Foundation, CC BY 3.0, y animales propios.',css:'font-size:11px;text-align:center;opacity:.75;margin:10px 0 0'}));},
   juego(){
     PA.menu(true);const c=EL('canvas',{c:'mp'});ANIMA(c,1.55,{h:1});
     return PANEL('Menu',c,EMOTES(k=>{PG.em=k;PG.et=performance.now();PA.gesto(k);}),...(PIEL.ga?[EL('img',{c:'ga',css:'margin:12px 0 2px',src:PIEL.ga,alt:''})]:[]),BT('Seguir jugando','v',CIERRA),...MUDOS(),

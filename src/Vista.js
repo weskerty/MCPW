@@ -44,9 +44,9 @@ class Ave{
     c.addChild(new GF().roundRect(-w,-78-h+5,w*2,h,9).fill(0xffffff).poly([-6,-73,6,-73,0,-65]).fill(0xffffff),x);this.m.addChild(c);c.fin=this.V.t+3+t.length*.06;c.al=h-5;
   }
   emote(k){if(this.me?.vivo())return;this.ek=k;this.et=this.V.t;}
-  meme(m){this.sin();this.ek=null;this.me=m;this.ms=new SP(TE.from(m.c,true));this.ms.anchor.set(.5,1);this.ms.y=-52;this.m.addChild(this.ms);}
+  meme(m){this.sin();this.ek=null;this.em.visible=false;this.me=m;this.ms=new SP(TE.from(m.c,true));this.ms.anchor.set(.5,1);this.ms.y=-67;this.m.addChild(this.ms);}
   sin(){if(!this.me)return;this.me.fin();this.me=null;this.ms.destroy({texture:true,textureSource:true});this.ms=null;}
-  tope(v){return max(v?68:40,this.ms?56+this.ms.height:0,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
+  tope(v){return max(v?68:40,this.ms?72+this.ms.height:0,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
   ver(j,x,y,an){
     const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='libre'?1:T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<=T.h:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
