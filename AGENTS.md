@@ -80,18 +80,24 @@ Al publicar, `node tools/motor.mjs web` compara contra el otro repo en GitHub (s
 
 ## Emotes con video
 
+Regla de este juego: en el selector van los emojis y sobre el pinguino va SIEMPRE el video, nunca texto ni emoji.
+
 Para sumar uno alcanza con subir el archivo a `emotes/`. Las letras son el boton y el numero es la variante: `risa4.mp4` se suma al boton Risa y `enojado29.mp4` crea el boton Enojado. No hay que tocar codigo.
 
-- Al publicar, `tools/emotes.mjs` lee la carpeta y arma `emotes/emotes.json` (grupo y sus archivos) y `emotes/mini/` (la imagen de cada boton, sacada del primer video del grupo). Ninguno de los dos se guarda en el repo. Que entro, que no y por que queda en el resumen de la publicacion, en la parte Actions.
+- Al publicar, `tools/emotes.mjs` lee la carpeta y arma `emotes/emotes.json` (grupo y sus archivos) y `emotes/mini/` (la imagen de los botones de grupos nuevos, sacada de su primer video). Ninguno de los dos se guarda en el repo. Que entro, que no y por que queda en el resumen de la publicacion, en la parte Actions.
 - Los nombres se emparejan: mayusculas, acentos, espacios, guiones y simbolos no cuentan. `Mono Enojado 2.MP4` y `mono_enojado-7.mp4` van al mismo boton. Los numeros del final se sacan aunque salteen, el numero es opcional y un nombre de puro numero, como `67.mp4`, es su propio boton. El grupo llega hasta 24 letras. Lo hace `EO_GR` en `src/Emote.js`.
 - Quedan afuera: lo que no es mp4 ni webm, lo que pesa mas de 4 MB, lo que no se puede leer y los nombres sin letras ni numeros.
+- Los 16 grupos de `EO_N` llevan en el boton el emoji de `em` en `src/Piel.js`, en el mismo orden. Un grupo nuevo no tiene emoji: su boton es una imagen del video con el nombre. Un grupo sin ningun video no tiene boton.
 - Orden de los botones: primero los de `EO_N`, despues los demas por abecedario.
 - Formato: MP4 con H.264 y AAC, cuadrado, de 2 a 4 segundos. Se corta a los 4,2 s y lo que no es cuadrado se recorta al medio. H.265 entra pero algunos navegadores no lo muestran. Para convertir: `ffmpeg -i original -t 4 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=320:320,fps=24" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 26 -af loudnorm=I=-15:TP=-1.5 -c:a aac -ac 1 -b:a 72k -movflags +faststart emotes/risa4.mp4`
 - Los de animales salen de `python3 tools/emotes.py carpeta_de_fotos carpeta_de_salida letra.ttf [cuales]` (numpy, scipy, opencv, Pillow, lameenc y ffmpeg): foto `risa2.jpg`, ojos que crecen, boca que se mueve, lagrimas y sonido con las funciones de `tools/sonidos.py`. Los recortes y tiempos estan en `C`.
 - Solo videos propios o con licencia que permita repartirlos. Autor, licencia y enlace van en `emotes/LICENCIA.md`. El credito que se ve en el juego es `vi` en `src/Piel.js`.
 - Si un boton tiene varios, sale uno al azar: quien lo manda sortea un numero que viaja con el emote (`n` en el mensaje `m`) y todos muestran el mismo si tienen los mismos archivos.
-- Las imagenes de los botones se bajan al abrir el selector, y cada video recien cuando alguien lo usa.
-- Cada jugador puede mandar un video cada 6 segundos, y hay hasta 4 a la vez (2 con graficos livianos). Lo que pasa de ahi, o tarda mas de 3 segundos en bajar, sale como el nombre en un globo de texto. Silenciar a un jugador tambien calla los suyos.
+- Los videos se bajan solos y de a uno apenas abre el juego (`previa`): primero uno de cada grupo, despues el resto, hasta 15 MB en total, o 1,5 MB si el equipo pide ahorrar datos. Lo que alguien manda tiene prioridad.
+- Si el video no llego, sobre el pinguino no se ve nada y aparece apenas llega. A los 1,5 segundos se usa otra variante del mismo grupo si ya esta bajada. Si un archivo falta o no se puede leer se prueba con las demas variantes, y si la red esta caida se insiste hasta 60 segundos. Si el navegador no deja reproducir (ahorro de energia en iPhone) se avanza cuadro por cuadro.
+- Un emote nuevo del mismo jugador reemplaza al anterior. Cada pinguino puede tener el suyo a la vez, tambien con graficos livianos. Si la partida se vuelve a armar en el medio, el video sigue (`pm` en `src/Vista.js`). Silenciar a un jugador tambien calla los suyos.
+- No se ve nada en dos casos: el grupo no existe en este equipo (el otro tiene una version mas nueva) o la pestana esta tapada. Las Mejores jugadas no guardan emotes.
+- Lo que manda el otro juego llega con uno de los 16 grupos y aca sale su video. Alla, un grupo nuevo no muestra nada.
 - El nombre de grupo que llega de otro jugador se revisa con `EO_VA`: solo letras sin acento, numeros y espacios sueltos, hasta 24.
 - El video va siempre mudo y el sonido sale por `Sonido.suena`, porque los telefonos solo dejan sonar lo que pasa por ese canal.
 - Para verlo en tu equipo, corre antes `node tools/emotes.mjs` (con ffmpeg instalado, para que los botones tengan imagen).

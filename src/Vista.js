@@ -43,14 +43,14 @@ class Ave{
     c.addChild(new GF().roundRect(-w,-78-h+5,w*2,h,9).fill(0xffffff).poly([-6,-73,6,-73,0,-65]).fill(0xffffff),x);this.m.addChild(c);c.fin=this.V.t+3+t.length*.06;c.al=h-5;
   }
   emote(k){if(this.me?.vivo())return;this.ek=k;this.et=this.V.t;}
-  meme(m){this.sin();this.ek=null;this.em.visible=false;this.me=m;this.ms=new SP(TE.from(m.c,true));this.ms.anchor.set(.5,1);this.ms.y=-67;this.m.addChild(this.ms);}
-  sin(){if(!this.me)return;this.me.fin();this.me=null;this.ms.destroy({texture:true,textureSource:true});this.ms=null;}
-  tope(v){return max(v?68:40,this.ms?72+this.ms.height:0,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
+  meme(m){this.sin();this.mq=-1;this.ek=null;this.em.visible=false;this.me=m;this.ms=new SP(TE.from(m.c,true));this.ms.anchor.set(.5,1);this.ms.y=-67;this.ms.visible=false;this.m.addChild(this.ms);}
+  sin(x){const m=this.me;if(!m)return;if(!x)m.fin();this.me=null;this.ms.destroy({texture:true,textureSource:true});this.ms=null;return m;}
+  tope(v){return max(v?68:40,this.ms?.visible?72+this.ms.height:0,this.vo.visible?86:0,this.gl?84+this.gl.al:0,...[this.em,this.ga].map(e=>e.visible?e.x_.visible?98:min(130,32+e.s.anchor.y*e.s.height):0));}
   ver(j,x,y,an){
     const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='libre'?1:T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<=T.h:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
     const h=V.hen.has(j.id);this.ga.visible=h;if(h&&!LA.pj.pon(this.ga.s,'ausente',floor(t*24)%28)){this.ga.x_.visible=true;this.ga.x_.y=-28+sin(t*3)*3;}
-    if(this.me){const m=this.me;if(!m.vivo())this.sin();else{const s=m.t;if(m.pinta())this.ms.texture.source.update();this.ms.scale.set(min(150,max(86,104/V.cam.z))/256*min(1,s*7)*min(1,max(.05,(4.2-s)*7)));this.ms.rotation=sin(s*5)*.03;}}
+    if(this.me){const m=this.me;if(!m.vivo())this.sin();else{const s=m.t;m.pinta();if(m.q!==this.mq){this.mq=m.q;this.ms.visible=true;this.ms.texture.source.update();}this.ms.scale.set(min(150,max(86,104/V.cam.z))/256*min(1,s*7)*min(1,max(.05,(4.2-s)*7)));this.ms.rotation=sin(s*5)*.03;}}
     if(this.ek!=null){const s=t-this.et;if(s>3||!LA.fx.pon(this.em.s,'e'+this.ek,min(59,s*24|0)))this.ek=null;this.em.visible=this.ek!=null;}
     this.vo.visible=vi&&V.habla(j.id);
     this.m.visible=!j.out;this.m.position.set(x,y);if(!vi&&!this.un){this.c.visible=false;this.ba.visible=this.tx.visible=this.fl.visible=false;return;}
@@ -100,6 +100,7 @@ export class Vista{
   }
   tt(k){return this.TT[k]??=TE.from(this.TI[k]);}
   async mundo(M){
+    this.pm=new Map();this.pg?.forEach((p,i)=>{const m=p.sin(1);if(m)this.pm.set(this.M.S.j[i]?.id,m);});
     this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.crh=68;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,T=VS_R.temas[m.t],tm=T.su||m.t;this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
@@ -339,7 +340,7 @@ export class Vista{
   calidad(b,r){if(this.baja===b&&this.real===r)return;this.baja=VS_OP.baja=b;this.real=VS_OP.real=r;this.md=null;if(!this.A)return;this.A.renderer.resolution=min(b?1:2,devicePixelRatio||1);this.A.resize();if(this.M&&!this.fj){const c={...this.cam};this.mundo(this.M).then(()=>{});Object.assign(this.cam,c);}}
   cuadro(dt,k){
     const M=this.M;this.t+=dt;if(!M)return;this.mide(dt);const S=M.S,t=this.t;
-    S.j.forEach((j,i)=>{let p=this.pg.get(i);if(!p)this.pg.set(i,p=new Ave(this,i));const q=j.b!=null?this.en(j,k):[j.x,j.y,0];p.ver(j,q[0],q[1],q[2]);});
+    S.j.forEach((j,i)=>{let p=this.pg.get(i);if(!p){this.pg.set(i,p=new Ave(this,i));const m=this.pm.get(j.id);if(m?.vivo())p.meme(m);this.pm.delete(j.id);}const q=j.b!=null?this.en(j,k):[j.x,j.y,0];p.ver(j,q[0],q[1],q[2]);});
     const yw=S.a-M.M.a;this.agu.y=yw;this.wb.y=S.a-(this.wb.U?0:42);this.clima(dt);const Vv=new Set();
     if(this.lis===M)for(const e of S.e){
       Vv.add(e);let v=this.tv.get(e);const o=M.M.e[e.o]||{p:e.p[0][0].map(z=>z/K),x:PI_.mu,m:'ice',g:0,c:[60,70,80]};

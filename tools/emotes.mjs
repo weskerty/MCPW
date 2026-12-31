@@ -12,7 +12,7 @@ export function EMOTES(){
   }
   const O=k=>{const i=EO_N.indexOf(k);return i<0?99:i;},l=Object.keys(G).map(k=>k.slice(DE.length)).sort((a,b)=>O(a)-O(b)||a.localeCompare(b,'en')),J=Object.fromEntries(l.map(k=>[k,G[DE+k]]));
   writeFileSync(D+'emotes.json',JSON.stringify(J));
-  if(ff){mkdirSync(M);for(const k of l)try{CO('ffmpeg',['-v','error','-y','-t','4','-i',D+J[k][0],'-vf',"crop='min(iw,ih)':'min(iw,ih)',scale=144:144,thumbnail=60",'-frames:v','1','-quality','72',M+k.replaceAll(' ','-')+'.webp']);}catch(e){ojo.push([J[k][0],'el boton queda sin imagen']);}}
+  if(ff){mkdirSync(M);for(const k of l.filter(k=>!EO_N.includes(k)))try{CO('ffmpeg',['-v','error','-y','-t','4','-i',D+J[k][0],'-vf',"crop='min(iw,ih)':'min(iw,ih)',scale=144:144,thumbnail=60",'-frames:v','1','-quality','72',M+k.replaceAll(' ','-')+'.webp']);}catch(e){ojo.push([J[k][0],'el boton queda sin imagen']);}}
   const T=(t,l)=>l.length?[`\n### ${t}\n`,'| Archivo | Motivo |','|---|---|',...l.map(([n,m])=>`| ${n.replace(/[|`<>\r\n]/g,' ')} | ${m} |`)]:[],r=['## Emotes','',...(ff?[]:['Sin ffmpeg: los botones quedan sin imagen y los videos sin revisar.','']),'| Boton | Videos |','|---|---|',...l.map(k=>`| ${k} | ${J[k].map(n=>n.replace(/[|`<>\r\n]/g,' ')).join(', ')} |`),...T('No entraron',mal),...T('Para mirar',ojo)].join('\n');
   console.log(r);if(process.env.GITHUB_STEP_SUMMARY){appendFileSync(process.env.GITHUB_STEP_SUMMARY,r+'\n');for(const[n,m]of mal)console.log('::warning::Emote afuera: '+n.replace(/[%\r\n]/g,' ')+', '+m);}
 }

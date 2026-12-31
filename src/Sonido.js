@@ -18,7 +18,7 @@ export class Sonido{
   }
   cable(b,v,pan){const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);return[s,g];}
   lee(b){return this.c?b.arrayBuffer().then(a=>this.c.decodeAudioData(a)).catch(()=>null):null;}
-  suena(b,v,pan){if(!b||!this.c||!this.v)return;const[s]=this.cable(b,v,pan);s.start();return s;}
+  suena(b,v,pan,of=0){if(!b||!this.c||!this.v)return;const[s]=this.cable(b,v,pan);s.start(0,of>.15?of:0);return s;}
   chorro(v){
     const c=this.c;if(!c||!this.v)return;
     if(!this.x){const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource(),f=c.createBiquadFilter();for(let i=0,u=0;i<n;i++){u=u*.94+(Math.random()*2-1)*.3;d[i]=u*(1+.35*Math.sin(i/c.sampleRate*2*Math.PI*31));}s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=900;this.x=this.nodo(0);this.x.disconnect();s.connect(f).connect(this.x).connect(this.g);s.start();}

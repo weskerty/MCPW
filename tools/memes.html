@@ -3,7 +3,8 @@
 <p id="E">Cargando</p><div id="G"></div><div id="J"></div>
 <script type="module">
 import{Vista,VS_CARGA,VS_R,VS_CSS}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{Emotes}from'./src/Emote.js';
-const E=document.querySelector('#E'),V=new Vista(),P=t=>new Promise(r=>setTimeout(r,t)),X=new OfflineAudioContext(1,44100,44100),so={lee:async b=>X.decodeAudioData(await b.arrayBuffer()),suena(b){if(!b)throw 0;return{stop(){}};}};V.baja=1;let mal=0,n=0;
+const E=document.querySelector('#E'),F0=fetch,RED={ms:0,mal:null,n:0},V=new Vista(),P=t=>new Promise(r=>setTimeout(r,t)),X=new OfflineAudioContext(1,44100,44100),so={lee:async b=>X.decodeAudioData(await b.arrayBuffer()),suena(b){return b&&{stop(){}};}};V.baja=1;let mal=0,n=0;const N=[],OK=(t,b)=>{N.push((b?'bien ':'MAL ')+t);if(!b)mal++;};
+window.fetch=async(u,o)=>{if(!/\.(mp4|webm)$/.test(u))return F0(u,o);RED.n++;await P(RED.ms);if(RED.mal?.test(u))return new Response('',{status:RED.st||404});return F0(u,o);};
 const CORRE=async s=>{const l=[];for(const f=performance.now()+s*1000;performance.now()<f;){const t=performance.now();V.cuadro(.016,1);V.A.render();l.push(performance.now()-t);await new Promise(r=>setTimeout(r,8));}l.sort((a,b)=>a-b);return[l[l.length>>1],l[l.length*.95|0]].map(x=>x.toFixed(1)).join(' y ');};
 try{
   await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
@@ -11,14 +12,22 @@ try{
   const EO=new Emotes(so),L=await EO.lista(),T=Object.keys(L).flatMap(k=>L[k].map((f,q)=>[k,q,f]));if(!T.length)throw'Este juego no tiene videos en emotes/, o falta node tools/emotes.mjs';
   const base=await CORRE(1.5);let c=0,peso='';
   for(let i=0;i<T.length;i+=4){
-    const g=await Promise.all(T.slice(i,i+4).map(async([k,q,f],z)=>{const m=await EO.pide('p'+c++,k,q,{max:4,co:VS_CSS[z]});if(m)V.pg.get(z).meme(m);return[f,m];}));
-    if(i===4){const x=await EO.pide('otro',T[0][0],0,{max:4,co:'#fff'});E.textContent=x?'MAL: entro un quinto video':'';if(x)mal++;}
+    const g=await Promise.all(T.slice(i,i+4).map(async([k,q,f],z)=>{const m=await EO.pide('p'+c++,k,q,()=>({co:VS_CSS[z]}));if(m)V.pg.get(z).meme(m);return[f,m];}));
     peso=await CORRE(1.1);
-    for(const[f,m]of g){const v=document.createElement('canvas'),e=document.createElement('figure');v.width=96;v.height=104;if(m)v.getContext('2d').drawImage(m.c,0,0,96,104);const b=m&&m.q>0&&m.s;n++;if(!b)mal++;e.className=b?'':'m';e.append(v,f.replace('.mp4','')+(b?'':' MAL'));document.querySelector('#G').append(e);}
+    for(const[f,m]of g){const v=document.createElement('canvas'),e=document.createElement('figure');v.width=96;v.height=104;if(m)v.getContext('2d').drawImage(m.c,0,0,96,104);const b=m&&m.q>=0&&m.s;n++;if(!b)mal++;e.className=b?'':'m';e.append(v,f.replace('.mp4','')+(b?'':' MAL'));document.querySelector('#G').append(e);}
     if(i+4<T.length)EO.calla();await CORRE(.05);
   }
   const vi=[...V.pg.values()].filter(p=>p.ms).length;EO.calla();await CORRE(.1);const qu=[...V.pg.values()].filter(p=>p.ms).length;if(qu)mal++;
   E.textContent=`${mal?'MAL '+mal:'Todo bien'}: ${n} videos, ultimo grupo ${vi}, quedan ${qu}. Cuadro en ms (mitad y peor 5%): sin video ${base}, con 4 videos ${peso}. Grupos: ${Object.keys(L).join(', ')}`;
-  await Promise.all(T.slice(0,4).map(async([k,q],z)=>{const m=await EO.pide('f'+z,k,q,{max:4,co:VS_CSS[z]});if(m)V.pg.get(z).meme(m);}));await CORRE(1);
+  const D=()=>({co:'#fff'}),G0=T[0][0],CU=async(e,p,k,q)=>{const t=performance.now(),m=await e.pide(p,k,q,D);return[m,performance.now()-t];};
+  E.textContent+=' Probando red lenta';
+  {const e=new Emotes(so);let x=await e.pide('a',G0,0,D),y=await e.pide('a',G0,1,D);OK('el nuevo reemplaza al anterior',y&&!x.v&&y.v);const l=await Promise.all([0,1,2,3,4,5,6,7].map(i=>e.pide('x'+i,T[i*3%T.length][0],i,D)));OK('ocho a la vez',l.every(m=>m?.v));e.calla();}
+  const Y=await import('./src/Emote.js?otra=1');RED.n=0;RED.ms=6000;
+  {const e=new Y.Emotes(so),[m,t]=await CU(e,'a',G0,0);OK('red lenta, llega a los '+(t/1000).toFixed(1)+' s',m&&t>5900);e.calla();const a=e.pide('b',T.at(-1)[0],0,D),b=e.pide('b',G0,0,D),r=await Promise.all([a,b]);OK('dos seguidos: gana el ultimo',!r[0]&&r[1]?.v);e.calla();}
+  const Z=await import('./src/Emote.js?otra=2'),H=Object.keys(L).find(k=>L[k].length>1);
+  {const e=new Z.Emotes(so);RED.ms=0;RED.mal=new RegExp(L[H][0]);let[m]=await CU(e,'a',H,0);OK('falta el archivo: sale otra variante',m?.v);RED.mal=/./;RED.st=503;setTimeout(()=>RED.mal=null,2500);const k=Object.keys(L).at(-1);[m]=await CU(e,'c',k,0);OK('servidor caido 2,5 s: sale al volver',m?.v);const pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=()=>Promise.reject(new DOMException('','NotAllowedError'));[m]=await CU(e,'d',k,0);V.pg.get(0).meme(m);let v=new Set();for(let i=0;i<20;i++){await CORRE(.06);v.add(m.q);}OK('sin permiso de reproducir: '+v.size+' cuadros',v.size>8);HTMLMediaElement.prototype.play=pl;OK('grupo que no existe: nada',!await e.pide('z','no hay',0,D));e.calla();}
+  {const W=await import('./src/Emote.js?otra=3'),e=new W.Emotes(so);RED.n=0;await e.previa();const b=RED.n;let t=performance.now();for(const[k,q]of T.slice(0,8))await e.pide('q',k,q,D);t=performance.now()-t;OK('bajados de antemano '+b+' de '+T.length+', despues 8 emotes en '+(t|0)+' ms sin bajar nada',RED.n===b);e.calla();}
+  E.textContent=(mal?'MAL '+mal:'Todo bien')+' '+E.textContent.replace(/^(MAL \d+|Todo bien): /,': ').replace(' Probando red lenta','')+' | '+N.join(' | ');
+  await Promise.all(T.slice(0,4).map(async([k,q],z)=>{const m=await EO.pide('f'+z,k,q,()=>({co:VS_CSS[z]}));if(m)V.pg.get(z).meme(m);}));await CORRE(1);
 }catch(e){E.textContent='MAL '+(e?.stack||e);}
 </script></html>
