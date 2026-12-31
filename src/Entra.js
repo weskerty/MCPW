@@ -213,7 +213,7 @@ const APUNTA=()=>{
   if(PG.arr){const{x,y:Y,X,Z}=PG.arr;if(A.t==='o'){const[a,b]=V.mundoDe(X,Z-60);m.x=round(a);m.y=round(b);FIJA(a-y[0],b-y[1],100);}else{const l=hypot(X-x,Z-Y);if(l<22){V.apunta(null);return;}FIJA(X-x,Z-Y,(l-22)/1.5);V.mira=[cos(m.a*PI/18000)*m.p*1.6,sin(m.a*PI/18000)*m.p*1.6];}}
   else if(!TO&&PG.mo){const[a,b]=V.mundoDe(...PG.mo);FIJA(a-y[0],b-y[1],(hypot(a-y[0],b-y[1])-34)/2.7);m.x=round(a);m.y=round(b);V.mira=[(PG.mo[0]-innerWidth/2)/V.cam.z*.42,(PG.mo[1]-innerHeight/2)/V.cam.z*.42];}
   else if(!PG.kb){V.apunta(null);return;}else if(MD.on){const o=A.t==='o';if(o&&hypot(m.x-y[0],m.y-y[1])>1500){m.x=round(y[0]);m.y=round(y[1]-150);}V.mira=o?[(m.x-y[0])*.7,(m.y-y[1])*.7]:[cos(m.a*PI/18000)*m.p*1.6,sin(m.a*PI/18000)*m.p*1.6];}
-  V.apunta({x:y[0],y:y[1],an:m.a*PI/18000,p:m.p,A,mx:m.x,my:m.y,no:A.t==='o'&&!!PA.M.puede(PA.mi,m.w,m.a,m.p,m.x,m.y)});
+  V.apunta({al:TO||!PG.mo||!!PG.arr,x:y[0],y:y[1],an:m.a*PI/18000,p:m.p,A,mx:m.x,my:m.y,no:A.t==='o'&&!!PA.M.puede(PA.mi,m.w,m.a,m.p,m.x,m.y)});
 };
 const FUEGO=()=>{const r=PA.dispara();if(r)AVISA('No se puede: '+r);};
 const NAVEGA=(dx,dy)=>{
@@ -264,6 +264,7 @@ J.addEventListener('pointermove',e=>{
   if(PT.size===2){const[a,b]=[...PT.values()],d=hypot(a[0]-b[0],a[1]-b[1]);if(PG.pz)V.acerca(d/PG.pz);PG.pz=d;V.lleva(dx/2,dy/2);return;}
   if(PG.arr){PG.arr.X=x;PG.arr.Z=y;}else if(PG.pan)V.lleva(dx,dy);
 });
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!J.contains(e.target))RATON(e.clientX,e.clientY);});
 const SUBE=e=>{
   PT.delete(e.pointerId);if(PG.arr&&e.type==='pointerup'){const a=PG.arr,o=AR[PA.man.w].t==='o';APUNTA();PG.arr=null;if(o||hypot(a.X-a.x,a.Z-a.y)>=22)FUEGO();}PG.arr=null;if(!PT.size)PG.pan=0;
 };

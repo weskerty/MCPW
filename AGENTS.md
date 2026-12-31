@@ -49,6 +49,8 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `sw.js` | Guarda el juego en el equipo y baja solo lo que cambio |
 | `tools/` | Pruebas y herramientas |
 
+La mira sigue al mouse en toda la ventana. Nada del marcador `#H` debe frenarlo en compu: solo los botones reciben clics, y la lista `#HJ` solo en pantalla chica. `V.al`, que aleja la camara para mostrar todo el tiro en pantallas altas, no va con mouse, porque la camara y la mira se persiguen.
+
 ## Dos juegos, un motor
 
 Este juego y su mellizo son dos webs con arte y nombre distintos, y la gente de las dos se encuentra en la misma busqueda. Para eso los dos simulan exactamente lo mismo.

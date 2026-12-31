@@ -311,7 +311,7 @@ export class Vista{
     const zz=max(c.z,this.z0()),h2=h/2/zz,L=sx-w/2/zz,O=min(m.a+min(190,h2*.55)-h2,sy)-h2;const O0=m.a+min(190,h2*.55)-2*h2;this.lejano(w,h,zz,L,O,O0);for(const g of this.fo.children){if(g.nf)continue;g.scale.set(zz);g.position.set((g.px*L-L)*zz,(g.py*O-O)*zz);}
   }
   apunta(o){
-    const g=this.gu;g.clear();this.mi.visible=false;this.al=null;if(!o)return;const{width:w,height:h}=this.A.screen,gr=max(1,.75/this.cam.z);if(h>w)this.al=this.lejos(o);
+    const g=this.gu;g.clear();this.mi.visible=false;this.al=null;if(!o)return;const{width:w,height:h}=this.A.screen,gr=max(1,.75/this.cam.z);if(h>w&&o.al)this.al=this.lejos(o);
     const{x,y,an,p,A,mx,my,no}=o,c=no?0xff5a4a:0xffffff;
     if(A.t==='p'){
       const e=A.e[0],P=e.P,v=e.v[0]+(e.v[1]-e.v[0])*p/100,q=this.M.G*P.g/60;let X=x+cos(an)*33,Y=y-3+sin(an)*33,vx=cos(an)*v,vy=sin(an)*v;
