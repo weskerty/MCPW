@@ -3,14 +3,13 @@ import{RG_ARMAS as AR,RG_MAX,RG_CF,RG_C0,RG_ORD,RG_MO,RG_PUB,RG_SALE}from'./Regl
 import{MP_DE,MP_NOM,MP_LISTA,MP_PU}from'./Mapas.js';
 import{Bot,BO_N}from'./Bot.js';
 import{RV_I,RV_EV,RV_TRAMO,RV_FOTO,RV_MUNDO}from'./Revisa.js';
-import{RD1,RD_C,RD_PU}from'../lib/Red.js';
-import{LO1}from'./Local.js';
-import{VZ1}from'../lib/Voz.js';
+import{LO_B}from'./Local.js';
 import{PU_CADA}from'../lib/Pulso.js';
 import{EO_N,EO_VA}from'./Emote.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='duelo1';
 export const PA_VR='dev';
-export const PA_COD=RD_C,PA_PU=RD_PU;
+export const PA_COD=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join(''),PA_PU=c=>c.length===6||c==='LOCAL';
+const BR=()=>import('../../P2P/1/p2p.js');
 export class Partida{
   constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:RG_C0,bf:new Map(),ot:new Map(),mu:new Set(),so:null,um:0,vr:o.vr||PA_VR});
     this.V.arma=(j,i)=>i===this.mi?this.man.w:this.M.TL?j.w||'nuke':this.ar.get(j.id)||(j.bot?this.bot.w:'')||'';this.V.aim=i=>i===this.mi?this.man.a:this.va(i);
@@ -196,14 +195,14 @@ export class Partida{
     if(l.length<2)return;this.sig=1;this.arma(l,...(this.red.publica?this.sortea(l.length):[])).finally(()=>this.sig=0);
   }
   async conecta(cod,du){
-    this.sal_();this.tira();this.du=!!du;this.ln=!!cod&&RD_PU(cod);this.cf=RG_C0;const V=this.vz=VZ1({ctx:()=>{this.o.so.abre();return{c:this.o.so.c,g:this.o.so.z};},on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
-    const R=this.red=(this.o.local?LO1:RD1)({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod&&!this.ln){this.UI.aviso('Sala llena');this.UI.salir();}else this.muda('Sala llena');},aj:p=>this.ot.has(p),ca:()=>this.ln&&this.ot.size});
+    this.sal_();this.tira();this.du=!!du;this.ln=!!cod&&PA_PU(cod);this.cf=RG_C0;const q=this.qc;let B=LO_B;if(!this.o.local)try{B=await BR();}catch(e){if(q===this.qc){this.UI.aviso('Error Conexion');this.UI.salir();}return;}if(q!==this.qc)return;const V=this.vz=B.VZ1({ctx:()=>{this.o.so.abre();return{c:this.o.so.c,g:this.o.so.z};},on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
+    const R=this.red=B.RD1({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod&&!this.ln){this.UI.aviso('Sala llena');this.UI.salir();}else this.muda('Sala llena');},aj:p=>this.ot.has(p),ca:()=>this.ln&&this.ot.size});
     try{cod?await R.entrar(cod,this.ln):await R.jugar();if(this.ln&&this.red===R)setTimeout(()=>{if(this.red===R&&!R.gente.length)this.muda('No hay nadie en esa sala');},14000);}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
     if(this.red===R)this.soy();
   }
   soy(){const y=this.red?.yo;if(!y||this.id===y)return;const j=this.M?.S.j.find(j=>j.id===this.id);if(j&&this.pra)j.id=y;this.id=y;}
   muda(t){if(this.ln)this.UI.aviso(t+': buscando otra partida');this.ln=false;this.red?.jugar();}
-  sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.mu.clear();this.g=0;this.id='yo';this.pen=[];this.cu=this.cn=0;this.so=null;}
+  sal_(){this.qc=(this.qc|0)+1;this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.mu.clear();this.g=0;this.id='yo';this.pen=[];this.cu=this.cn=0;this.so=null;}
   calla(p){for(const s of[this.mu,this.vz?.MU])if(s)s.has(p)?s.delete(p):s.add(p);}
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
   gesto(g){const t=performance.now();if(t-(this.ug||-1e3)<400)return;this.ug=t;const n=Math.random()*1000|0;this.red?.todos({k:'m',x:EO_N.indexOf(g),g,n});this.UI.gesto(this.id,g,n);}

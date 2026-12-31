@@ -1,6 +1,6 @@
 import{createHash}from'node:crypto';import fs from'node:fs';import path from'node:path';import{fileURLToPath}from'node:url';import{PI}from'../src/Piel.js';
 const R=new URL('../',import.meta.url),PROPIO=/__pycache__|^(src\/(Piel|Pose)\.js|src\/estilo\.css|tools\/([a-z]+\.py|afiche\/.+))$/,CARPETAS=['src','lib','mapas','tools','.github','recursos/texturas','recursos/fondos'],SUELTOS=['sw.js','recursos/temas.json','recursos/nuevos.json'];
-export const MO_SIM=['src/Mundo.js','src/Reglas.js','src/Mapas.js','src/Partida.js','src/Revisa.js','lib/Red.js','lib/clipper.mjs','lib/earcut.js','lib/rapier/rapier.mjs','recursos/temas.json','recursos/nuevos.json'];
+export const MO_SIM=['src/Mundo.js','src/Reglas.js','src/Mapas.js','src/Partida.js','src/Revisa.js','lib/clipper.mjs','lib/earcut.js','lib/rapier/rapier.mjs','recursos/temas.json','recursos/nuevos.json'];
 export const MO_LISTA=(r=R)=>[...CARPETAS.filter(d=>fs.existsSync(new URL(d,r))).flatMap(d=>fs.readdirSync(new URL(d+'/',r),{recursive:true,withFileTypes:true}).filter(e=>e.isFile()).map(e=>path.relative(fileURLToPath(r),path.join(e.parentPath||e.path,e.name)))),...SUELTOS.filter(p=>fs.existsSync(new URL(p,r)))].filter(p=>!PROPIO.test(p)).sort();
 const H=(b,a='sha256')=>createHash(a).update(`blob ${b.length}\0`).update(b).digest('hex'),MIA=a=>new Map(MO_LISTA().map(p=>[p,H(fs.readFileSync(new URL(p,R)),a)]));
 const DIF=(a,b)=>[...new Set([...a.keys(),...b.keys()])].filter(p=>a.get(p)!==b.get(p));

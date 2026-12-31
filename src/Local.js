@@ -1,5 +1,5 @@
 import{PU_CADA,PU_FIN}from'../lib/Pulso.js';
-export function LO1(o){
+function LO1(o){
   const id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join(''),G=new Map();let c=null,cod='',pu=false;
   const E=(k,...a)=>o[k]?.(...a),D=(p,d)=>setTimeout(()=>c?.postMessage({f:id,t:p,d}),30+Math.random()*50);
   const iv=PU_CADA(()=>{c?.postMessage({f:id,v:1});const t=Date.now();G.forEach((v,p)=>{if(t-v>4000){G.delete(p);E('sale',p);}});},700);
@@ -8,3 +8,4 @@ export function LO1(o){
     jugar(){pu=true;return R.entrar('LOCAL');},todos(d){D(0,d);},a(p,d){D(p,d);},rapido(){},fija(){},salir(){},fin(){PU_FIN(iv);c?.postMessage({f:id,x:1});c?.close();c=null;cod='';}};
   addEventListener('pagehide',R.fin);return R;
 }
+export const LO_B={RD1:LO1,VZ1:()=>({MU:new Set(),on:false,une(){},lugar(){},habla:()=>false,abre:async()=>null,calla(){},fin(){}})};

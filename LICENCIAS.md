@@ -18,7 +18,7 @@ El codigo es MIT ([LICENSE](LICENSE)). Todo lo de afuera permite usar, cambiar, 
 | Letra Rubik Spray Paint | The Rubik Filtered Project Authors | OFL 1.1 | [repo](https://github.com/NaN-xyz/Rubik-Filtered), [texto](fuentes/RubikSprayPaint-OFL.txt) |
 | PixiJS | PixiJS | MIT | [texto](lib/pixi.LICENSE) |
 | Rapier | Dimforge | Apache 2.0 | [texto](lib/rapier/LICENSE) |
-| noble | Paul Miller | MIT | [texto](lib/Noble/LICENSE) |
+| [P2P](https://github.com/weskerty/P2P) (incluye noble) | Weskerty, Paul Miller | MIT | [texto](https://github.com/weskerty/P2P/blob/main/LICENSE) |
 | Clipper | Angus Johnson, version JS | Boost 1.0 | `lib/clipper.mjs` |
 | Earcut | Mapbox | ISC | `lib/earcut.js` |
 
