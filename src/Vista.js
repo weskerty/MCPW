@@ -73,7 +73,8 @@ class Ave{
     const am=D?V.aim(this.i)*PI/18000:0,di=D&&k===`quieto${q}`?cos(am)<0?-1:1:j.dir,ob=D&&D.q[0]==='o',fi=this.un?.startsWith('tira');this.g.scale.x=di;this.g.rotation=giro;
     this.g.tint=j.st.hi?0x7fd0ff:j.st.ac?0xb6ff7a:j.st.fu?0xffb27a:j.st.fz?0xff9a8a:0xffffff;
     let u=0;
-    for(const p of PO_PIEZAS(k,c,j.ro,D&&!ob?di<0?PI-am:am:null,{t,v,i:this.i,q:D?.q,su:j.su})){
+    const X={t,v,i:this.i,q:D?.q,su:j.su,je:this.je};if(!vi)Object.assign(X,{o:this,t0:this.t0,G:V.M.G,H:(a,b,c,d,l)=>V.choca(x+a*di,y+b,c*di,d,l,di)});
+    for(const p of PO_PIEZAS(k,c,j.ro,D&&!ob?di<0?PI-am:am:null,X)){
       let l=p.l,s=p.s,z=p.c||0;if(p.t){if(!D||fi&&ob)continue;l=LA.ar;s='m_'+A;const e=l.s[s].l;z=e?fi?min(e.out,e.fire+floor((t-this.t0)*24)):e.aim:0;}
       let h=this.h[u];if(!h){h=this.h[u]={c:new CO(),s:new SP()};h.c.addChild(h.s);this.g.addChild(h.c);}if(!l.pon(h.s,s,z))continue;u++;
       const m=p.m;h.c.visible=true;h.c.setFromMatrix(new MX(m[0],m[1],m[2],m[3],m[4],m[5]));h.c.zIndex=p.z;
@@ -321,6 +322,7 @@ export class Vista{
     else if(A.t==='o')g.circle(mx,my,PR).stroke({color:c,width:3,alpha:.9}).moveTo(mx-34,my).lineTo(mx+34,my).moveTo(mx,my-34).lineTo(mx,my+34).stroke({color:c,width:2,alpha:.7});
     else g.circle(x+cos(an)*40,y+18,6).fill({color:c,alpha:.8});
   }
+  choca(x,y,a,b,l,d){const h=this.M.W.castRayAndGetNormal({origin:{x,y},dir:{x:a,y:b}},l,true,undefined,(65535<<16)|3);return h&&[h.timeOfImpact,h.normal.x*d,h.normal.y];}
   lejos({x,y,an,p,A,mx,my}){
     const e=A.e[0],M=this.M,C=cos(an),S=sin(an),b=[x,y,x,y],U=(X,Y)=>{b[0]=min(b[0],X);b[1]=min(b[1],Y);b[2]=max(b[2],X);b[3]=max(b[3],Y);},H=(X,Y,dx,dy,l)=>M.W.castRay({origin:{x:X,y:Y},dir:{x:dx,y:dy}},l,true,undefined,(65535<<16)|3);
     if(A.t==='o'){U(mx,my);return b;}
