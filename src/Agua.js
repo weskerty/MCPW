@@ -11,6 +11,7 @@ void main(){
   float x=vP.x+uF*137.,t=uK>.5?uT*.35:uT,s=sin(x*.0121+t*1.1)*3.2+sin(x*.031-t*1.7)*1.7+sin(x*.073+t*2.6)*.8-uF*11.,d=vP.y-s;
   if(d<0.)discard;
   vec3 c;float a;
+  if(uK>2.5){float n=N(vec2(x*.0042+t*.05,d*.006-t*.03)),m=N(vec2(x*.012-t*.07,d*.013+n*2.));c=mix(uB,uA,m)+uC*n*m*.35;a=smoothstep(0.,190.,d)*(.12+.6*m)*(1.-uF);finalColor=vec4(c*a,a);return;}
   if(uK>.5&&uK<1.5){
     vec2 p=vec2(x*.009,d*.016);float n=N(p*1.6+vec2(uT*.09,-uT*.05)),m=N(p*4.+n*2.5-vec2(uT*.12,0.)),v=pow(1.-abs(m*.65+n*.5-.55)*1.7,5.);
     c=mix(vec3(.2,.03,.02),vec3(.72,.13,.03),n);c+=vec3(1.,.52,.1)*max(v,0.)*.95;c=mix(c,vec3(1.,.82,.36),exp(-d*.16)*.9);c*=mix(1.,.42,smoothstep(30.,260.,d));a=.97;
@@ -30,7 +31,7 @@ const RG=c=>{const n=typeof c==='string'?parseInt(c.slice(1),16):c;return[(n>>16
 export class Agua extends PX.Container{
   constructor(l,ti,ho,luz,w,F){
     super();const A=RG(ti),B=RG(ho),C=luz||[.85,.94,1],h=F?22:3200,y0=F?-18:-8,p=[],u=[],I=[],n=2;for(let i=0;i<n;i++){const x=-3000+(w+6000)*i;p.push(x,y0,x,h);u.push(i,0,i,1);}I.push(0,1,2,1,3,2);
-    this.U=new PX.UniformGroup({uT:{value:0,type:'f32'},uK:{value:l==='lava'?1:l==='barro'?2:0,type:'f32'},uF:{value:F?1:0,type:'f32'},uA:{value:new Float32Array(MZ(B,A,l==='barro'?.12:.42)),type:'vec3<f32>'},uB:{value:new Float32Array(MZ(B,[0,0,0],.12)),type:'vec3<f32>'},uC:{value:new Float32Array(MZ(C,A,.35)),type:'vec3<f32>'}});
+    this.U=new PX.UniformGroup({uT:{value:0,type:'f32'},uK:{value:l==='lava'?1:l==='barro'?2:l==='vacio'?3:0,type:'f32'},uF:{value:F?1:0,type:'f32'},uA:{value:new Float32Array(MZ(B,A,l==='barro'?.12:.42)),type:'vec3<f32>'},uB:{value:new Float32Array(MZ(B,[0,0,0],.12)),type:'vec3<f32>'},uC:{value:new Float32Array(MZ(C,A,.35)),type:'vec3<f32>'}});
     this.addChild(new PX.Mesh({geometry:new PX.MeshGeometry({positions:new Float32Array(p),uvs:new Float32Array(u),indices:new Uint32Array(I)}),shader:new PX.Shader({glProgram:Agua.G??=new PX.GlProgram({vertex:VE,fragment:FR,name:'agua'}),resources:{agua:this.U}})}));
   }
   static va(r){

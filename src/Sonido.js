@@ -16,6 +16,11 @@ export class Sonido{
     const b=await this.buf(k+(Math.random()*n|0)),d=(performance.now()-t)/1000;if(!b||of==null&&d>(du==null?.9:3))return;
     const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));if(du){const e=this.c.currentTime+max(.4,du-d);s.loop=b.duration<du;g.gain.setValueAtTime(v,e-.15);g.gain.linearRampToValueAtTime(0,e);s.stop(e);}return s;
   }
+  chorro(v){
+    const c=this.c;if(!c||!this.v)return;
+    if(!this.x){const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource(),f=c.createBiquadFilter();for(let i=0,u=0;i<n;i++){u=u*.94+(Math.random()*2-1)*.3;d[i]=u*(1+.35*Math.sin(i/c.sampleRate*2*Math.PI*31));}s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=900;this.x=this.nodo(0);this.x.disconnect();s.connect(f).connect(this.x).connect(this.g);s.start();}
+    const g=this.x.gain,t=c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v*.32,t,.05);g.setTargetAtTime(0,t+.12,.07);
+  }
   pista(q,k,v){const p=this.l[q];if(p?.k===k)return;p?.a?.pause();p?.g?.disconnect();delete this.l[q];if(!k)return;this.l[q]={k,v};if(this.c)this.pon(q);}
   pon(q){
     const p=this.l[q],k=p.k,n=this.n[k]||1,a=p.a=new Audio(),s=()=>{if(this.l[q]!==p)return;const i=this.j[k];this.j[k]=(i==null?Math.random()*n:(i+1+Math.random()*(n-1))%n)|0;a.src=`recursos/sonidos/${k}${this.j[k]}.mp3`;a.play().catch(()=>{});};

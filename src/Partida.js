@@ -187,7 +187,7 @@ export class Partida{
   async arma(l,mp,cf){this.g=1+(Math.random()*2147483000|0);this.pra=0;this.ep=1;await this.crea(l,mp,cf);await this.envia(null,1);}
   jefe(){const l=[[this.id,this.du],...(this.red?.gente||[]).filter(p=>!this.ot.has(p.id)).map(p=>[p.id,this.ps.get(p.id)?.x])].sort((a,b)=>a[0]<b[0]?-1:1);return(l.find(x=>x[1])||l[0])[0];}
   soyyo(){return{k:'p',w:this.vr,n:this.o.nombre(),r:this.o.ropa(),g:this.g,c:this.hum().length,o:this.cf,z:this.red?.publica&&this.so||0,x:this.du?1:0,y:this.ex,m:this.raro?1:0,s:this.cu?max(1,this.cu-performance.now()|0):0};}
-  pone(i,v){if(this.red?.publica||this.jefe()!==this.id)return;const c=this.cf.slice();c[i]=v;if(!RG_CF(c))return;this.cf=c;this.red?.todos(this.soyyo());}
+  pone(i,v){if(this.red?.publica||this.jefe()!==this.id)return;const c=this.cf.slice();c[i]=v;if(!c[7])c[8]=0;if(!RG_CF(c))return;this.cf=c;this.red?.todos(this.soyyo());}
   empieza(bo){
     if(this.g||this.sig||!this.red?.sala||this.jefe()!==this.id)return;
     const l=[this.yo(),...this.red.gente.map(p=>[p.id,this.ps.get(p.id)]).filter(x=>x[1]).slice(0,RG_MAX-1).map(([p,s])=>({id:p,n:s.n,ro:s.r}))];

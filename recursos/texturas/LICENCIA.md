@@ -53,3 +53,9 @@ Todas vienen de [Poly Haven](https://polyhaven.com), con licencia [CC0](https://
 | `hojarasca.webp` | [leaves_forest_ground](https://polyhaven.com/a/leaves_forest_ground) |
 | `arenal.webp` | [gravelly_sand](https://polyhaven.com/a/gravelly_sand) |
 | `grieta.webp` | [sandstone_cracks](https://polyhaven.com/a/sandstone_cracks) |
+| `regolito.webp` | [rock_ground](https://polyhaven.com/a/rock_ground) |
+| `asteroide.webp` | [rock_face_03](https://polyhaven.com/a/rock_face_03) |
+| `marte.webp` | [red_laterite_soil_stones](https://polyhaven.com/a/red_laterite_soil_stones) |
+| `marteroca.webp` | [dry_riverbed_rock](https://polyhaven.com/a/dry_riverbed_rock) |
+| `dorado.webp` | [rock_face_03](https://polyhaven.com/a/rock_face_03) |
+| `casco.webp` | [corrugated_iron](https://polyhaven.com/a/corrugated_iron) |

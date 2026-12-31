@@ -147,19 +147,20 @@ Coordenadas: `x` crece a la derecha, `y` crece hacia abajo. Un pinguino mide 44 
 | Campo | Que es |
 |---|---|
 | `n` | Titulo, sin acentos |
-| `t` | Tema de `recursos/temas.json`: selva, playa, glaciar, volcan, luna, otono, castillo, ciudad, ruinas, canon, fabrica |
+| `t` | Tema de `recursos/temas.json`: selva, playa, glaciar, volcan, luna, otono, castillo, ciudad, ruinas, canon, fabrica, marte, espacio |
 | `w`, `h` | Ancho de 1000 a 2600 y alto de 700 a 1400 |
 | `a` | Altura del agua, entre `h-220` y `h-90` |
 | `espejo` | Con 1 repite todo del otro lado. Una forma con `"solo":1` no se repite |
 | `e` | Formas del terreno, en orden: las ultimas se dibujan encima |
 | `o` | Objetos sueltos: `[figura, material, x, y, angulo, irrompible]` |
+| `fo` | Foto de fondo fija, una de las que tiene el tema. Sin esto la elige el nombre |
 | `s` | Lugares para aparecer `[x,y]`. Mejor no ponerlo: se buscan solos 8 lugares planos y separados |
 
 Formas:
 
 | Forma | Valores |
 |---|---|
-| `p` | Poligono: `x,y,x,y,...`. Los huecos van aparte en `q`, una lista de poligonos |
+| `p` | Poligono: `x,y,x,y,...`. Los huecos van aparte en `q`, una lista de poligonos en cualquier sentido, sin pisarse y sin salirse del borde |
 | `suelo` | Linea de arriba de izquierda a derecha; se rellena hasta el fondo o hasta `hasta` |
 | `techo` | Linea de abajo de un techo de cueva; se rellena hacia arriba |
 | `caja` | `x, y, ancho, alto` |
@@ -169,6 +170,7 @@ Formas:
 | `circulo` | `x, y, radio` |
 | `arco` | `x, y, radio, grosor`: medio aro hacia arriba |
 | `escalera` | `x, y, escalones, ancho, alto` (alto negativo sube) |
+| `roca` | `x, y, radio de ancho, radio de alto`: piedra irregular, para asteroides |
 | `casa` | `x, y de la base, ancho, pisos`: edificio hueco |
 
 Opciones de cada forma:
@@ -191,8 +193,8 @@ Consejos: que se pueda caminar o saltar entre las partes, que haya al menos 8 pi
 
 Se suma una entrada en `recursos/temas.json`:
 
-- `m` material fisico, `x` tres texturas (principal, segunda, puentes), `g` borde, `hie` 1 si todo resbala.
-- `liq`: textura (`agua`, `lava`, `barro`), color y color del fondo.
+- `m` material fisico, `x` tres texturas (principal, segunda, puentes), `g` borde, `hie` 1 si todo resbala, `gr` gravedad propia (1 es normal; en la Luna 0.5, Marte 0.7, espacio 0.45). Si la sala pide gravedad baja, vale la menor de las dos.
+- `liq`: textura (`agua`, `lava`, `barro`, o `vacio` para el espacio: una bruma que tambien elimina), color y color del fondo.
 - `cielo`: tres colores de arriba hacia abajo. `sol`: color o vacio. `estrellas`: 1 para cielo de noche.
 - `fondo`: capas de lejos a cerca `[figura, color, velocidad, alto]`. Las figuras estan en `FIG` de `src/Fondo.js`.
 - `fo`: fotos de fondo de `recursos/fondos`, sin `.webp`. Cada mapa usa una, siempre la misma, segun su nombre. Si no hay foto, o el jugador elige fondos dibujados, se usa `fondo`.
@@ -205,6 +207,8 @@ Una textura nueva: imagen cuadrada que se repita sin cortes, 384x384, en `recurs
 ## Fotos de fondo
 
 `python3 tools/fondos.py carpeta` recorta las panoramicas de 360 grados y deja dos por foto en `recursos/fondos`: la completa de 3072x900 y la liviana `_b` de 1536x450. Para sumar una: bajar el JPG de un HDRI de Poly Haven (u otra fuente CC0) a la carpeta, agregar su linea en `L`, ponerla en `fo` del tema y anotar autor y enlace en `recursos/fondos/LICENCIA.md`. `m` la tine con tres colores, `k` cuanto, `b` brillo y `c` color; las que estan en `Q` salen mas borrosas, para que no se confundan con el terreno. Se bajan solo al jugar un mapa que las usa: `sw.js` no las trae de antemano.
+
+`python3 -I tools/espacio.py carpeta [cuales]` hace los fondos de la Luna, Marte y el espacio. El suelo es un relieve calculado y trazado con luz y sombra reales, con texturas de Poly Haven; el cielo es la Via Lactea de un HDRI de Poly Haven, la Tierra es la Blue Marble de la NASA y las galaxias son el campo profundo del Hubble. La carpeta lleva los JPG con el nombre que usa cada `F(...)`. Los origenes estan en `recursos/fondos/LICENCIA.md`.
 
 ## Agua y calidad grafica
 
@@ -274,7 +278,7 @@ Cada partida normal usa solo 14 armas, en `S.k`: las sortea `RG_MOCHILA` con la 
 
 ## Opciones de sala
 
-`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas, equipos y modo. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal. La busqueda publica acepta solo lo que pasa `RG_PUB`: normal o un modificador. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas, equipos, modo y jetpack. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal. La busqueda publica acepta solo lo que pasa `RG_PUB`: normal o un modificador. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
 
 ## Ruleta de la busqueda publica
 
@@ -282,6 +286,7 @@ Cada partida normal usa solo 14 armas, en `S.k`: las sortea `RG_MOCHILA` con la 
 - `RG_SALE(jugadores, ultimo)` elige el modo: mitad normal y mitad un modificador distinto del ultimo. Equipos sale solo con 4, 6 u 8. Si despues queda un numero impar, se vuelve a sortear solo el modo y la cuenta espera un poco.
 - Los demas descartan un `z` o una partida publica que no pase `RG_PUB` y `MP_PU` (mapas que tienen las dos webs).
 - La animacion entra en los 10 segundos de la cuenta: el mapa frena cuando faltan 5 y el modo cuando faltan 2,2. En el final usa los ultimos 5,5 segundos. Con `prefers-reduced-motion` no gira.
+- El modo 8 es el jetpack: `RG_SALE` prende juntos `cf[7]` y `cf[8]`, y con 4, 6 u 8 jugadores la mitad de las veces tambien equipos.
 - Para sumar un modo: agregarlo en `RG_MO` y `RG_SALE`, y su texto en `QUE` de `src/Entra.js`.
 
 ## Modo todos a la vez
@@ -293,9 +298,22 @@ Con `cf[7]` en 1 no hay turnos: la fase es `libre` y todos se mueven y disparan 
 - Al reaparecer hay 2,5 segundos de proteccion (`st.pr`), que se corta al disparar.
 - Simula el primer jugador humano de la lista y los demas le mandan sus teclas y tiros. Si se va, sigue el siguiente en 2 a 5 segundos desde donde estaba.
 - Cada 15 segundos sale el evento `hito` y todos comparan su huella.
+- `ZONA` busca, una vez por mapa, el hueco mas grande donde entra un pinguino. En este modo nadie aparece ni cae una caja en un lugar cerrado, porque no se podria romper para salir.
 - `Mundo.TL` dice si la fase deja jugar a todos (`libre` o `final`). Usalo en vez de mirar la fase.
 
 `node tools/salas.mjs libre 8` juega una partida entera con 8, saca al que simula y revisa que todos terminen con el mismo resultado.
+
+## Jetpack
+
+`cf[8]` en 1 suma el jetpack, y solo vale con `cf[7]` en 1. Todo esta al final de `CAMINA` en `src/Mundo.js`.
+
+- La misma tecla de saltar (4), mantenida, empuja hacia arriba. `j.je` es el combustible (`RG_JE` pasos, 3,5 segundos): en el piso carga rapido y en el aire lento. `j.vo` en 1 dice que esta empujando, para el dibujo y el sonido.
+- Arriba de y -400 no empuja, y en este modo las caidas no lastiman. Congelado, dando vueltas o pegado no se vuela.
+- `Bot.mando` envuelve a `piensa` y agrega la tecla 4: si el rival esta mas arriba, si esta lejos o si no hay piso abajo.
+- El dibujo es `FN_JET` de `src/Fondo.js`, las llamas salen en `Vista.cuadro`, la barra naranja bajo la vida es del jugador propio y el ruido lo sintetiza `Sonido.chorro`.
+- En telefono, deslizar hacia arriba el dedo que camina tambien vuela, asi queda libre la otra mano para apuntar. En el mando sirve el boton de saltar o la palanca izquierda hacia arriba.
+
+`JET=1 node tools/salas.mjs libre 8` juega una partida entera con jetpack.
 
 ## Mapas propios
 

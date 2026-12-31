@@ -6,6 +6,15 @@ const NB=['nuke','mbaz','mort','crac','frag','perf','molo','niev','gato','choc',
 export class Bot{
   constructor(){this.k='';}
   mando(M,i){
+    const r=this.piensa(M,i),S=M.S,j=S.j[i];if(!S.cf[8]||!M.TL||j.b==null)return r;
+    const b=M.B(j),p=b.translation(),v=b.linvel(),A=(x,y,d)=>M.W.castRay(new RP.Ray({x:p.x+x,y:p.y},{x:0,y}),d,false,undefined,GR);let E=null,D=1e9;
+    S.j.forEach((o,n)=>{if(n===i||o.b==null||M.AL(i,n))return;const q=M.B(o).translation(),d=hypot(q.x-p.x,q.y-p.y);if(d<D){D=d;E=q;}});
+    const s=A(0,1,S.a-p.y),vacio=!s&&v.y>-40;if(j.je<30)this.des=1;else if(j.je>130)this.des=0;
+    if(vacio){if(!(r[0]&3))r[0]|=p.x<M.M.w/2?2:1;r[0]|=4;}
+    else if(!this.des&&E&&!A(0,-1,70)&&(E.y<p.y-70||r[0]&3&&D>330&&(!s||s.timeOfImpact<130))&&v.y>-230)r[0]|=4;
+    return r;
+  }
+  piensa(M,i){
     const S=M.S,T=S.tu,j=S.j[i],F=M.TL,hecho=F?j.cd>0:T.d;if(F){if(j.cd>(this.cd|0))this.k='';this.cd=j.cd;}const k=T.ron+'.'+i+'.'+j.md;if(this.k!==k){this.k=k;this.t=0;this.pl=null;this.m=0;this.an=F?(T.f==='libre'?40+RD()*110:20+RD()*60)|0:70+RD()*90|0;this.w='';this.ap=0;}
     if(j.b==null||T.f!=='turno'&&!F)return[0,[]];
     const t=this.t++,p=M.B(j).translation();let E=null,D=1e9;

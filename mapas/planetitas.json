@@ -1,0 +1,9 @@
+{"n": "Lunas chicas", "t": "espacio", "fo": "via_lactea", "w": 2300, "h": 1300, "a": 1190, "espejo": 1,
+ "e": [
+  {"circulo":[1150,760,230],"x":"luna","g":"regolito","r":2,"solo":1},{"circulo":[500,640,170],"x":"marte","g":"marteroca","r":2},
+  {"circulo":[210,960,130],"x":"asteroide","g":"regolito","r":3},{"circulo":[800,1010,110],"x":"asteroide","g":"regolito","r":3},
+  {"p":[800,640,1500,640,1570,662,1500,684,800,684,730,662],"x":"hielo","m":"ice","g":0,"q":[],"solo":1},
+  {"circulo":[1150,250,120],"x":"asteroide","g":"regolito","r":3,"solo":1},{"circulo":[760,300,100],"x":"luna","g":"regolito","r":2},{"circulo":[200,380,120],"x":"luna","g":"regolito","r":2}
+ ],
+ "o": [["bola_m","stone",1150,502]]
+}

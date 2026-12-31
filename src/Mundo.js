@@ -1,7 +1,7 @@
 import RP from '../lib/rapier/rapier.mjs';
 import CL from '../lib/clipper.mjs';
 import EC from '../lib/earcut.js';
-import {RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX,RG_VIDA,RG_G,RG_R as PR,RG_TURNO,RG_RONDAS,RG_GR,RG_AG,RG_C0,RG_MT,RG_LI,RG_ES,RG_ROBO,RG_ORD,RG_MOCHILA,RG_FU,RG_RARO,RG_FORMAS,RG_F} from './Reglas.js';
+import {RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX,RG_VIDA,RG_G,RG_R as PR,RG_TURNO,RG_RONDAS,RG_GR,RG_AG,RG_C0,RG_MT,RG_LI,RG_ES,RG_ROBO,RG_ORD,RG_MOCHILA,RG_FU,RG_RARO,RG_FORMAS,RG_F,RG_JE} from './Reglas.js';
 import{MP_DE}from'./Mapas.js';
 const{abs,max,min,sqrt,floor,round,imul}=Math,PI2=6.283185307179586,K=8;
 const GT=1,GO=2,GP=4,GM=8,GC=16,GR=(a,b)=>(a<<16)|b,TODO=GT|GO|GP|GC;
@@ -54,6 +54,7 @@ export const MU_ABRE=async(s,m=4e6)=>{
   for(;;){const{done,value}=await r.read();if(done)return o+d.decode();if((n+=value.length)>m){r.cancel().catch(()=>{});throw new Error('Error Datos muy grandes');}o+=d.decode(value,{stream:true});}
 };
 
+const ZO=new WeakMap();
 export class Mundo{
   constructor(RE,o){
     this.RE=RE;this.EV=[];
@@ -71,7 +72,7 @@ export class Mundo{
     if(this.S.cf[6])l.forEach((j,i)=>j.eq=i%2);
     l.forEach((j,i)=>this.NACE(i,i));
   }
-  CF(){this.G=RG_G*RG_GR[this.S.cf[2]];this.W.gravity={x:0,y:this.G};const g=this.W.integrationParameters;this.W.timestep=1/60;g.lengthUnit=50;}
+  CF(){this.G=RG_G*min(RG_GR[this.S.cf[2]],this.M.gr||1);this.W.gravity={x:0,y:this.G};const g=this.W.integrationParameters;this.W.timestep=1/60;g.lengthUnit=50;}
   libre(){this.W.free();}
   get TL(){const f=this.S.tu.f;return f==='final'||f==='libre';}
   queda(){const S=this.S,T=S.tu;if(T.f==='final')return T.em?T.q/60:0;if(this.S.cf[7])return T.f==='libre'?T.q/60:RG_LI[RG_MT.indexOf(this.S.cf[1])];if(T.L)return max(0,T.L-S.t)/60;return T.f==='turno'&&T.ron>=T.R&&!S.j.some((j,i)=>i>T.i&&!j.out)?T.q/60:1e9;}
@@ -121,9 +122,18 @@ export class Mundo{
     l.push({id:j.id,n:j.n,ro:j.ro||[-1,-1,-1],bot:j.bot?1:0,eq,wi:j.wi|0,v:0,pu:0,mt:0,md:0,dn:0,b:null,dir:1,su:0,sa:0,mu:60,gi:0,ag:0,no:[0,-1],st:{},am,out:0,ul:null,x:0,y:0});
     return l.length-1;
   }
+  ZONA(x,y){
+    if(!this.S.cf[7])return true;const q=16,X=v=>round(v/q)+30;let z=ZO.get(this.M);
+    if(!z){
+      const A=new Mundo(this.RE,{m:this.S.m,r:1,j:[]}),n=round(this.M.w/q)+60,h=round(this.M.a/q)+30,b=new RP.Ball(PR-4),v=new Uint16Array(n*h),g=GR(65535,GT);let m=0;z={n,v,k:0};
+      for(let y=0,k=0,i=0;y<h;y++)for(let x=0;x<n;x++,i++){if(v[i])continue;const p=[i];let c=0;k++;while(p.length){const j=p.pop();if(v[j])continue;const a=j%n,o=(j-a)/n;if(A.W.intersectionWithShape({x:(a-30)*q,y:(o-30)*q},0,b,undefined,g)){v[j]=65535;continue;}v[j]=k;c++;if(a)p.push(j-1);if(a<n-1)p.push(j+1);if(o)p.push(j-n);if(o<h-1)p.push(j+n);}if(c>m){m=c;z.k=k;}}
+      A.libre();ZO.set(this.M,z);
+    }
+    const a=X(x),o=X(y);return[0,1,-1].some(d=>[0,1,-1].some(e=>z.v[(o+d)*z.n+a+e]===z.k));
+  }
   LUGAR(n){
     const{w,s}=this.M,a=this.S.a,L=this.S.j.filter(j=>j.b!=null).map(j=>this.B(j).translation()),g=GR(65535,GT|GO|GC),bola=new RP.Ball(PR+3);
-    const OK=(x,y,d)=>x>60&&x<w-60&&y<a-50&&!this.W.intersectionWithShape({x,y},0,bola,undefined,g)&&L.every(p=>{const u=p.x-x,v=p.y-y;return u*u+v*v>d*d;});
+    const OK=(x,y,d)=>x>60&&x<w-60&&y<a-50&&!this.W.intersectionWithShape({x,y},0,bola,undefined,g)&&this.ZONA(x,y)&&L.every(p=>{const u=p.x-x,v=p.y-y;return u*u+v*v>d*d;});
     const RY=(x,y)=>this.W.castRayAndGetNormal(new RP.Ray({x,y},{x:0,y:1}),a+400-y,false,undefined,GR(65535,GT)),LL=this.M.hie?-.94:-.82;
     if(n!=null&&n<s.length&&OK(s[n][0],s[n][1],60)){const h=RY(...s[n]);if(h&&h.normal.y<LL&&s[n][1]+h.timeOfImpact<a-20)return s[n];}
     for(let i=0;i<300;i++){
@@ -148,7 +158,7 @@ export class Mundo{
     const j=this.S.j[i],[x,y]=this.LUGAR(n);
     const b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,y).lockRotations().setCanSleep(false).setCcdEnabled(true));
     this.W.createCollider(RP.ColliderDesc.ball(PR).setDensity(.035).setFriction(.15).setFrictionCombineRule(RP.CoefficientCombineRule.Min).setRestitution(0).setCollisionGroups(GR(GP,TODO|GM)),b);
-    Object.assign(j,{b:b.handle,v:RG_VIDA,mu:0,gi:0,ag:0,st:this.S.tu.f==='libre'?{pr:150}:{},ul:null,x,y,dir:x<this.M.w/2?1:-1});
+    Object.assign(j,{b:b.handle,v:RG_VIDA,je:RG_JE,vo:0,mu:0,gi:0,ag:0,st:this.S.tu.f==='libre'?{pr:150}:{},ul:null,x,y,dir:x<this.M.w/2?1:-1});
     this.EV.push(['nace',i,x,y]);
   }
   MUERE(i,c){
@@ -324,7 +334,7 @@ export class Mundo{
     if(!Number.isInteger(g)||abs(g)>36000||!Number.isInteger(p)||p<0||p>100)return'punteria';
     if(A.t==='o'&&!(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=this.M.w&&y>=-200&&y<=this.S.a))return'lugar';
     if(w==='camb'&&this.CERCA(i,x,y)<0)return'lugar';
-    if(w==='tele'&&this.W.intersectionWithShape({x,y},0,new RP.Ball(PR),undefined,GR(65535,TODO)))return'lugar';
+    if(w==='tele'&&(this.W.intersectionWithShape({x,y},0,new RP.Ball(PR),undefined,GR(65535,TODO))||!this.ZONA(x,y)))return'lugar';
     return'';
   }
   DISPARA(i,w,g,p,x,y){
@@ -412,7 +422,7 @@ export class Mundo{
   CAMINA(k){
     const S=this.S,T=S.tu,Z=this.RAROS();
     S.j.forEach((j,i)=>{
-      if(j.b==null)return;
+      j.vo=0;if(j.b==null)return;
       const b=this.B(j),h=this.SUELO(j,b);let v=b.linvel();const p=b.translation(),r=Z.find(o=>!o.f&&abs(p.x-o.x)<44&&o.y>p.y&&o.y-p.y<PR+17);
       if(r&&v.y>-60&&!j.sa&&(this.TL||T.f==='turno'&&T.i===i||v.y>150)){b.setLinvel({x:v.x*1.15,y:this.TL||T.i===i?-530:-v.y*.6},true);b.setGravityScale(1,true);j.sa=20;j.su=0;this.EV.push(['resorte',r.x,r.y,r.id]);v=b.linvel();}
       const s=this.SOPLA(Z,p);if(s){b.setLinvel({x:v.x,y:(v.y-s*17)*.985},true);b.setGravityScale(1,true);v=b.linvel();}
@@ -437,6 +447,9 @@ export class Mundo{
         if(dir&&!(v.x*dir>sp))b.setLinvel({x:v.x+dir*9,y:v.y},true);
       }
       if(m&4&&h&&!j.sa&&!j.st.pe){b.setLinvel({x:max(-170,min(170,v.x+dir*60)),y:j.st.po?-620:-375},true);b.setGravityScale(1,true);j.sa=42;j.su=0;this.EV.push(['salta',i]);}
+      if(!S.cf[8])return;
+      if(m&4&&j.je>0&&!j.st.pe&&p.y>-400&&(!h||j.sa)){const w=b.linvel();j.je--;j.vo=1;b.setLinvel({x:w.x+(dir&&w.x*dir<240?dir*7:0),y:min(w.y,max(-320,w.y-this.G/60-16))},true);b.setGravityScale(1,true);}
+      else j.je=min(RG_JE,j.je+(h?4:S.t&1));
     });
   }
   ESTADOS(){
@@ -536,7 +549,7 @@ export class Mundo{
     this.W.step();
     S.j.forEach((j,i)=>{
       if(j.b==null||!A[i])return;const v=this.B(j).linvel(),x=v.x-A[i][0],y=v.y-A[i][1],d=sqrt(x*x+y*y);
-      if(d>540&&!j.st.po)this.DA(i,min(40,d*.034),j.ul&&S.t-j.ul[1]<400?j.ul[0]:-1,'caida');else if(d>200&&j.gi)this.EV.push(['bota',j.x,j.y,d,'pique_p']);
+      if(d>540&&!j.st.po&&!S.cf[8])this.DA(i,min(40,d*.034),j.ul&&S.t-j.ul[1]<400?j.ul[0]:-1,'caida');else if(d>200&&j.gi)this.EV.push(['bota',j.x,j.y,d,'pique_p']);
     });
     this.PROY();this.ESTADOS();
     return this.EV;

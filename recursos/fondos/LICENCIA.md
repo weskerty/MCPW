@@ -24,7 +24,6 @@ Fotos panoramicas de [Poly Haven](https://polyhaven.com), con licencia [CC0](htt
 | `campo_helado.webp` | [snow_field](https://polyhaven.com/a/snow_field) |
 | `ceniza.webp` | [cape_hill](https://polyhaven.com/a/cape_hill) |
 | `grieta.webp` | [valley_of_desolation](https://polyhaven.com/a/valley_of_desolation) |
-| `luna.webp` | [goegap](https://polyhaven.com/a/goegap) |
 | `otono.webp` | [autumn_park](https://polyhaven.com/a/autumn_park) |
 | `colinas.webp` | [autumn_hill_view](https://polyhaven.com/a/autumn_hill_view) |
 | `ladera.webp` | [blaubeuren_hillside](https://polyhaven.com/a/blaubeuren_hillside) |
@@ -39,3 +38,16 @@ Fotos panoramicas de [Poly Haven](https://polyhaven.com), con licencia [CC0](htt
 | `desolacion.webp` | [valley_of_desolation](https://polyhaven.com/a/valley_of_desolation) |
 | `taller.webp` | [industrial_workshop_foundry](https://polyhaven.com/a/industrial_workshop_foundry) |
 | `deposito.webp` | [empty_warehouse_01](https://polyhaven.com/a/empty_warehouse_01) |
+
+## Luna, Marte y espacio
+
+Los arma `tools/espacio.py`. El relieve, las nubes, el sol y la atmosfera son propios, calculados. Las fotos de la NASA son de dominio publico segun sus [normas de uso](https://www.nasa.gov/nasa-brand-center/images-and-media/); la NASA no participa ni respalda este juego.
+
+| Archivo | Suelo | Cielo |
+|---|---|---|
+| `luna.webp` | [rock_ground](https://polyhaven.com/a/rock_ground), CC0 | [rogland_clear_night](https://polyhaven.com/a/rogland_clear_night), CC0, y la Tierra de NASA Blue Marble (copia de [three-globe](https://www.npmjs.com/package/three-globe)) |
+| `luna_via.webp` | [rock_ground](https://polyhaven.com/a/rock_ground), CC0 | [rogland_clear_night](https://polyhaven.com/a/rogland_clear_night), CC0 |
+| `marte.webp`, `marte_dunas.webp` | [red_laterite_soil_stones](https://polyhaven.com/a/red_laterite_soil_stones), CC0 | Propio |
+| `via_lactea.webp` | | [rogland_clear_night](https://polyhaven.com/a/rogland_clear_night), CC0 |
+| `orbita.webp` | NASA Blue Marble | [rogland_clear_night](https://polyhaven.com/a/rogland_clear_night), CC0 |
+| `galaxias.webp` | | NASA, Hubble eXtreme Deep Field (copia de [scikit-image](https://pypi.org/project/scikit-image/)), y color de fondo de rogland_clear_night |

@@ -11,7 +11,7 @@ const LAM=(RE,m,foto,li)=>{
     for(const e of M.e){const p=new Path2D();for(const q of[e.p,...e.q||[]]){for(let i=0;i<q.length;i+=2)p[i?'lineTo':'moveTo'](q[i],q[i+1]);p.closePath();}g.fillStyle=e.f?'#0a0c1888':T.part[0];g.fill(p,'evenodd');if(!e.f){g.lineWidth=14;g.strokeStyle='#1a1410';g.stroke(p);}}
     g.fillStyle=T.liq[2]+'cc';g.fillRect(-900,M.a,M.w+1800,900);li?.();
   };
-  D();const k=foto&&VS_FO(T,VS_HS(M,m));if(k){IM.get(k)||IM.set(k,VS_IM('fondos/'+k+'_b.webp').catch(()=>null));IM.get(k).then(i=>i&&D(i));}
+  D();const k=foto&&VS_FO(T,VS_HS(M,m),M);if(k){IM.get(k)||IM.set(k,VS_IM('fondos/'+k+'_b.webp').catch(()=>null));IM.get(k).then(i=>i&&D(i));}
   return c;
 };
 export class Ruleta{

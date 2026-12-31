@@ -1,7 +1,7 @@
 import{Texture as TE,ImageSource,Rectangle as RC}from'../lib/pixi.mjs';
 const{min,max}=Math;
 export const VS_IM=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error('Error Recurso '+u));i.src='recursos/'+u;});
-export const VS_HS=(m,k)=>[...(m.n||k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),VS_FO=(T,h)=>T.fo?.[(Math.imul(h,395)>>>16)%T.fo.length];
+export const VS_HS=(m,k)=>[...(m.n||k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),VS_FO=(T,h,m)=>T.fo?.includes(m?.fo)?m.fo:T.fo?.[(Math.imul(h,395)>>>16)%T.fo.length];
 export const VS_JS=u=>fetch('recursos/'+u).then(r=>{if(!r.ok)throw new Error('Error Recurso '+u);return r.json();});
 export class Lamina{
   async carga(n,av){const d=await VS_JS(`laminas/${n}.json`);this.f=d.f;this.s=d.s;this.im=await Promise.all(Array.from({length:d.n},(_,i)=>VS_IM(`laminas/${n}-${i}.webp`).then(x=>{av?.();return x;})));this.t=[];return this;}
