@@ -41,10 +41,10 @@ const SO=(k,x,y,v,du,q=V)=>{const c=q.cam,w=innerWidth/2/c.z;so.toca(k,(v??1)*mi
 V.so=(k,x,y,v,d)=>PG.rp||SO(k,x,y,v,d);V.jet=v=>PG.rp||so.chorro(v);
 const MD=new Mando(x=>{document.body.classList.toggle('md',x);PG.ay=performance.now()+12000;PG.mk=0;MASC();if(x&&PG.ab)NAVEGA(0,0);AYUDA();});
 const FZ=w=>{const e=AR[w].e[0],x=e.X?.x||e.P?.a?.find(a=>a.x)?.x;return min(1,(x?x[2]:120)/500);};
-const QUE=c=>[c[8]?'🚀 Jetpack, todos a la vez, el suelo no se rompe':c[7]?'⚡ Todos a la vez, el suelo no se rompe':c[0]?'Turnos de '+c[0]+' s':'',c[1]?'Partida de '+c[1]+' min':'',c[2]?'🪶 Gravedad '+GV[c[2]].toLowerCase():'',c[3]?'🎯 Solo '+AR[RG_LISTA[c[3]-1]].n:'',c[4]?'🌊 El agua sube':'',c[6]?'🤝 Por equipos':''].filter(x=>x).join(', ');
+const QUE=c=>[c[8]?'🚀 Jetpack, manten saltar para volar':c[7]?'⚡ Todos a la vez, el suelo no se rompe':c[0]?'Turnos de '+c[0]+' s':'',c[1]?'Partida de '+c[1]+' min':'',c[2]?'🪶 Gravedad '+GV[c[2]].toLowerCase():'',c[3]?'🎯 Solo '+AR[RG_LISTA[c[3]-1]].n:'',c[4]?'🌊 El agua sube':'',c[6]?'🤝 Por equipos':''].filter(x=>x).join(', ');
 const UI={
   aviso:AVISA,
-  ruleta(s,...t){if(!s){PG.ru?.fin();PG.ru=null;return;}const r=PG.ru??=new Ruleta({EL,RE:VS_R.mapas,so,foto:L.fo!=='d',que:c=>QUE(c).replace(', todos a la vez','').replace(', el suelo no se rompe','')||'🐧 Partida normal'});if(!r.e.isConnected){if(PA.M){const f=Q('#FI');if(f.hidden)GO(f);f.hidden=false;f.className='ch';clearTimeout(PG.tf);f.append(r.e);}else if(PG.ab==='busca')PG.bb?.u.append(r.e);}r.pon(s,...t);},
+  ruleta(s,...t){if(!s){PG.ru?.fin();PG.ru=null;return;}const r=PG.ru??=new Ruleta({EL,RE:VS_R.mapas,so,foto:L.fo!=='d',que:c=>QUE(c).replace(', manten saltar para volar','').replace(', el suelo no se rompe','')||'🐧 Partida normal'});if(!r.e.isConnected){if(PA.M){const f=Q('#FI');if(f.hidden)GO(f);f.hidden=false;f.className='ch';clearTimeout(PG.tf);f.append(r.e);}else if(PG.ab==='busca')PG.bb?.u.append(r.e);}r.pon(s,...t);},
   halla(n){if(!n)PG.hn=0;else AVI.da('Ya son '+n+' y arranca la cuenta. Toca para volver.');},
   monta(){const M=PA.M,nu=PG.bu&&M.S.t>60;UI.ruleta();if(PG.bu&&PG.pub)AVI.da('Ya entraste a la partida. Toca para volver.');PG.bu=PG.hn=0;Q('#H').hidden=false;if(['menu','busca'].includes(PG.ab)||PG.vu==='busca')CIERRA();Q('#FI').hidden=true;PG.ap=null;PG.rl=null;PG.te=0;so.musica('musica');so.ambiente('amb_'+(VS_R.temas[M.M.t].amb||M.M.t));{const l=QUE(M.S.cf),z=M.M.n?M.M.n+': '+VS_R.temas[M.M.t].n:'';if(l&&nu){CARTEL('Partida en curso',EL('p',{textContent:l+(z?' | '+z:'')}));clearTimeout(PG.tf);PG.tf=setTimeout(()=>Q('#FI').hidden=true,5000);}else for(const x of[l,z])x&&AVISA(x);}PG.hj='';PG.ay=performance.now()+12000;AYUDA();LISTA();ARMA(M.S.j[PA.mi]?.am[PA.man.w]>0?PA.man.w:'nuke');so.toca('inicio',.7);so.carga(RG_SON([PA.man.w,...(M.S.cf[3]?[RG_LISTA[M.S.cf[3]-1]]:M.S.k||[])]));},
   espera(t){PG.es=t;const b=PG.ab==='busca'||PG.vu==='busca';if(!t){if(b)CIERRA();return;}if(!b){PG.te||=performance.now();ABRE('busca');}SALA();},
@@ -203,7 +203,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{const m=TEC[e.code];if(m){PG.tec.delete(m);MASC();}});
 addEventListener('blur',()=>{PG.tec.clear();MASC();});
-for(const[b,m]of[['TA',1],['TD',2],['TJ',4]]){const e=Q('#'+b),f=x=>v=>{v.preventDefault();x?PG.tec.add(m):PG.tec.delete(m);MASC();};e.onpointerdown=f(1);e.onpointerup=e.onpointercancel=e.onpointerleave=v=>{f(0)(v);PG.tec.delete(4.5);MASC();};if(m<4)e.onpointermove=v=>{if(!PG.tec.has(m))return;PG.tec[v.clientY<e.getBoundingClientRect().top-8?'add':'delete'](4.5);MASC();};}
+for(const[b,m]of[['TA',1],['TD',2],['TJ',4]]){const e=Q('#'+b),f=x=>v=>{v.preventDefault();x?PG.tec.add(m):PG.tec.delete(m);MASC();};e.onpointerdown=v=>{f(1)(v);e.setPointerCapture(v.pointerId);};e.onpointerup=e.onpointercancel=e.onpointerleave=v=>{f(0)(v);PG.tec.delete(4.5);MASC();};if(m<4)e.onpointermove=v=>{if(!PG.tec.has(m))return;PG.tec[v.clientY<e.getBoundingClientRect().top-8?'add':'delete'](4.5);MASC();};}
 const YO=()=>{const j=PA.M?.S.j[PA.mi];if(!j||j.b==null)return null;const q=V.en(j,PA.k);return[q[0],q[1]-3];};
 const FIJA=(dx,dy,l)=>{PA.man.a=round(atan2(dy,dx)*18000/PI);PA.man.p=max(0,min(100,round(l)));};
 const RATON=(x,y)=>{PG.mo=[x,y];PG.kb=0;};
@@ -228,7 +228,7 @@ const NAVEGA=(dx,dy)=>{
 const AYUDA=()=>{
   const n=MD.n,e=GO(Q('#MA')),x=MD.on&&performance.now()<PG.ay;e.hidden=!x;if(x)for(const[k,t]of MANDOS(n).slice(0,8))e.append(EL('span',{},EL('b',{textContent:k}),t));
 };
-const MANDOS=n=>[[n[0],'Saltar'],[n[7],'Disparar'],['Der.','Apuntar'],['↕','Potencia'],[n[4]+' '+n[5],'Cambiar arma'],[n[3],'Armas'],[n[2],'Emotes'],[n[8],'Terminar turno'],['Izq.','Caminar'],['↔','Ajuste fino'],[n[6]+' + Der.','Mover la camara'],[n[6]+' + ↕','Acercar'],[n[10],'Voz'],[n[9],'Menu'],[n[1],'Volver']];
+const MANDOS=n=>[[n[0],PA.M?.S.cf[8]?'Saltar y volar':'Saltar'],[n[7],'Disparar'],['Der.','Apuntar'],['↕','Potencia'],[n[4]+' '+n[5],'Cambiar arma'],[n[3],'Armas'],[n[2],'Emotes'],[n[8],'Terminar turno'],['Izq.','Caminar'],['↔','Ajuste fino'],[n[6]+' + Der.','Mover la camara'],[n[6]+' + ↕','Acercar'],[n[10],'Voz'],[n[9],'Menu'],[n[1],'Volver']];
 const MANDO=dt=>{
   const g=MD.lee(dt);if(!g)return;const{B,P,x,y,rx,ry,r}=g,m=PA.man;
   if(PG.ay&&performance.now()>PG.ay){PG.ay=0;AYUDA();}
