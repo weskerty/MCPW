@@ -21,7 +21,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 
 | Archivo | Que hace |
 |---|---|
-| `index.html`, `src/estilo.css` | La pagina y su estilo |
+| `index.html`, `src/estilo.css` | La pagina y su estilo. El enlace `#CA` (Mas juegos) sale solo con el menu abierto, por CSS, para no tocar el motor |
 | `src/Entra.js` | Arranque, menus, controles de teclado, mouse, tactil y mando, y textos |
 | `src/Partida.js` | Sala, quien juega, envio de jugadas, copia de la partida para quien entra, control de trampas |
 | `src/Mundo.js` | La simulacion: fisica, armas, terreno que se rompe, turnos, agua, puntos |
